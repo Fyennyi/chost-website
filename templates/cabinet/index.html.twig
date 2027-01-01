@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="/assets/css/design.css">
 <style>
 body { background: var(--mist); }
-h1 { font-size: clamp(1.4rem, 4vw, 2rem); margin: 0; }
-h2 { font-size: 1.1rem; }
+.app h1 { font-size: clamp(1.4rem, 4vw, 2rem); margin: 0; }
+.app h2 { font-size: 1.1rem; }
 .app { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
 .sidebar { display: flex; flex-direction: column; gap: .35rem; position: sticky; top: 0; height: 100vh; width: auto; margin: 0; padding: 1.5rem 1rem; border: 0; background: var(--ink); color: var(--paper); overflow-y: auto; }
 .sidebar .logo { padding: 0 .8rem 1.5rem; }
@@ -16,7 +16,7 @@ h2 { font-size: 1.1rem; }
 .sidebar [aria-current] { background: var(--paper); color: var(--ink); font-weight: 600; }
 .sidebar .who { margin: auto 0 0; padding: .8rem; opacity: .7; font-size: .9rem; overflow-wrap: anywhere; }
 .topbar { display: none; }
-main { padding: clamp(1.25rem, 4vw, 3rem); min-width: 0; }
+.app main { padding: clamp(1.25rem, 4vw, 3rem); min-width: 0; }
 .inner { max-width: 960px; display: grid; gap: 1.25rem; align-content: start; }
 .head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
 .badge { padding: .2rem .8rem; border: 2px solid var(--ink); border-radius: var(--pill); font-size: .85rem; font-weight: 600; }
@@ -27,7 +27,6 @@ a.row:hover { border-color: var(--ink); }
 dt { font-size: .85rem; opacity: .65; }
 dd { font-weight: 600; overflow-wrap: anywhere; }
 .notice { padding: 1rem 1.25rem; border: 2px solid var(--ink); border-radius: 18px; background: var(--paper); max-width: none; margin: 0; }
-.guest { min-height: 100vh; display: grid; place-content: center; grid-template-columns: minmax(0, 420px); gap: 1.25rem; padding: 1.25rem; }
 @media (max-width: 760px) {
 	.app { display: block; }
 	.topbar { display: flex; justify-content: space-between; align-items: center; padding: .75rem 1.25rem; background: var(--ink); color: var(--paper); }
@@ -45,20 +44,6 @@ dd { font-weight: 600; overflow-wrap: anywhere; }
 	{% for notice in notices %}<p class="notice" role="status">{{ notice }}</p>{% endfor %}
 {% endmacro %}
 
-{% if not user %}
-<main class="guest">
-	<a class="logo" href="/">CHOST</a>
-	<h1>{{ view == 'login' ? 'Вхід у кабінет' : 'Реєстрація' }}</h1>
-	{{ _self.messages(error, notices) }}
-	<form method="post" class="card contactForm">
-		<input type="hidden" name="token" value="{{ token }}">
-		<label class="form-group">Email <input class="form-control" type="email" name="email" autocomplete="email" required></label>
-		<label class="form-group">Пароль <input class="form-control" type="password" name="password" minlength="8" autocomplete="{{ view == 'login' ? 'current-password' : 'new-password' }}" required></label>
-		<button class="btn">{{ view == 'login' ? 'Увійти' : 'Зареєструватися' }}</button>
-		{% if view == 'login' %}<a href="/cabinet/register">Ще немає акаунта? Зареєструйтеся</a>{% else %}<a href="/cabinet/login">Уже є акаунт? Увійдіть</a>{% endif %}
-	</form>
-</main>
-{% else %}
 <div class="topbar">
 	<a class="logo" href="/cabinet">CHOST</a>
 	<button type="button" class="menuToggle" popovertarget="menu" aria-label="Меню"><span></span></button>
@@ -103,7 +88,7 @@ dd { font-weight: 600; overflow-wrap: anywhere; }
 		</div>
 		{{ _self.messages(error, notices) }}
 		<div class="head" style="justify-content:flex-start">
-			<a class="btn" href="{{ panel_url }}" target="_blank" rel="noopener">Файли та бази даних</a>
+			<a class="btn" href="{{ panel_url }}" target="_blank" rel="noopener">Відкрити VistaPanel</a>
 			<a class="btn" href="http://{{ site.domain }}" target="_blank" rel="noopener">Відкрити сайт</a>
 		</div>
 		<dl class="card facts">
@@ -134,6 +119,5 @@ dd { font-weight: 600; overflow-wrap: anywhere; }
 	{% endif %}
 </div></main>
 </div>
-{% endif %}
 </body>
 </html>

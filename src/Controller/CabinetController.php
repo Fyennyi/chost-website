@@ -34,7 +34,7 @@ final class CabinetController extends AbstractController
 	) {
 	}
 
-	#[Route('/cabinet/{view}/{id}', name: 'cabinet', requirements: ['view' => 'register|login|logout|new|site|password|settings', 'id' => '\d+'], defaults: ['view' => 'sites', 'id' => 0], methods: ['GET', 'POST'])]
+	#[Route('/cabinet/{view}/{id}', name: 'cabinet', requirements: ['view' => 'register|login|logout|new|site|password|settings', 'id' => '\d+'], defaults: ['view' => 'sites', 'id' => 0], methods: ['GET', 'POST'], locale: 'uk')]
 	public function index(Request $request, string $view, int $id): Response
 	{
 		$session = $request->getSession();
@@ -85,7 +85,9 @@ final class CabinetController extends AbstractController
 			}
 		}
 
-		$response = $this->render('cabinet/index.html.twig', [
+		$response = $this->render($guest ? 'cabinet/guest.html.twig' : 'cabinet/index.html.twig', [
+			'page' => $view === 'register' ? 'signup' : 'login',
+			'control_panel_url' => rtrim($this->panelUrl, '/'),
 			'view' => $view === 'password' ? 'site' : $view,
 			'user' => $user,
 			'sites' => $sites,
@@ -96,7 +98,7 @@ final class CabinetController extends AbstractController
 			'notices' => $session->getFlashBag()->get('notice'),
 			'domains' => $domains ?: array_filter([$site['domain'] ?? null]),
 			'status' => $status,
-			'panel_url' => $this->panelUrl,
+			'panel_url' => 'https://cpanel.'.preg_replace('~^(https?://)?(cpanel\.)?~', '', rtrim($this->panelUrl, '/')),
 		]);
 		$response->headers->set('Cache-Control', 'no-store');
 		$response->headers->set('X-Frame-Options', 'DENY');
