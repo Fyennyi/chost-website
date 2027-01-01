@@ -15,9 +15,12 @@ services:
       - cabinet_data:/srv/app/var/data
     expose:
       - "9000"
+    networks:
+      - proxy-net
     restart: unless-stopped
 
   web:
+    container_name: chost-website-web
     build:
       context: .
       target: web
@@ -25,16 +28,23 @@ services:
       - php
     environment:
       SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN in .env.deploy}
+    expose:
+      - "80"
     ports:
-      - "80:80"
       - "443:443"
       - "443:443/udp"
     volumes:
       - caddy_data:/data
       - caddy_config:/config
+    networks:
+      - proxy-net
     restart: unless-stopped
 
 volumes:
   caddy_data:
   cabinet_data:
   caddy_config:
+
+networks:
+  proxy-net:
+    external: true
