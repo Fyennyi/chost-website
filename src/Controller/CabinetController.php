@@ -34,16 +34,9 @@ final class CabinetController extends AbstractController
 	) {
 	}
 
-	#[Route('/cabinet/{view}/{id}', name: 'cabinet', requirements: ['view' => 'register|login|logout|new|site|password|settings', 'id' => '\d+'], defaults: ['view' => 'sites', 'id' => 0], methods: ['GET', 'POST'], locale: 'uk')]
+	#[Route('/cabinet/{view}/{id}', name: 'cabinet', requirements: ['view' => 'logout|new|site|password|settings', 'id' => '\d+'], defaults: ['view' => 'sites', 'id' => 0], methods: ['GET', 'POST'], locale: 'uk')]
 	public function index(Request $request, string $view, int $id): Response
 	{
-		if (\in_array($view, ['login', 'register'], true)) {
-			return $this->redirectToRoute('site_page', [
-				'_locale' => 'uk',
-				'page' => $view === 'register' ? 'signup' : 'login',
-			], Response::HTTP_SEE_OTHER);
-		}
-
 		$session = $request->getSession();
 		$token = $session->get('token') ?? bin2hex(random_bytes(32));
 		$session->set('token', $token);
