@@ -30,3 +30,7 @@ The production setup uses Docker Compose, PHP-FPM, and Caddy. It does not need a
    ```
 
 Caddy requests and renews the HTTPS certificate after DNS points to the instance and the site is reachable on ports 80 and 443. Keep `.env.deploy` out of Git. View container output with `docker compose --env-file .env.deploy logs -f`.
+
+## License
+
+This project is licensed under the CSSM Unlimited License v2.0 (CSSM-ULv2). See the [LICENSE](LICENSE) file for details.
