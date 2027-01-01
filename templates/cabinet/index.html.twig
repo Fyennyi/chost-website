@@ -15,7 +15,6 @@ body { background: var(--mist); }
 .sidebar a, .sidebar .out { display: block; width: 100%; padding: .65rem .8rem; border: 0; border-radius: 12px; background: none; color: inherit; text-align: left; text-decoration: none; cursor: pointer; }
 .sidebar [aria-current] { background: var(--paper); color: var(--ink); font-weight: 600; }
 .sidebar .who { margin: auto 0 0; padding: .8rem; opacity: .7; font-size: .9rem; overflow-wrap: anywhere; }
-.topbar { display: none; }
 .app main { padding: clamp(1.25rem, 4vw, 3rem); min-width: 0; }
 .inner { max-width: 960px; display: grid; gap: 1.25rem; align-content: start; }
 .head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
@@ -27,15 +26,15 @@ a.row:hover { border-color: var(--ink); }
 dt { font-size: .85rem; opacity: .65; }
 dd { font-weight: 600; overflow-wrap: anywhere; }
 .notice { padding: 1rem 1.25rem; border: 2px solid var(--ink); border-radius: 18px; background: var(--paper); max-width: none; margin: 0; }
+.appHeader { display: none; }
 @media (max-width: 760px) {
 	.app { display: block; }
-	.topbar { display: flex; justify-content: space-between; align-items: center; padding: .75rem 1.25rem; background: var(--ink); color: var(--paper); }
-	.topbar .menuToggle, .sidebar .menuClose { display: grid; }
 	.sidebar { display: none; }
-	.sidebar:popover-open { display: flex; position: fixed; inset: 0; width: 100%; height: 100%; }
-	.sidebar .menuClose { position: absolute; top: .75rem; right: 1.25rem; margin: 0; }
+	.appHeader { display: block; }
+	.appHeader .menuToggle:not(.menuClose) { margin-left: auto; }
+	.appHeader nav form { display: contents; }
+	.appHeader .out { width: 100%; padding: 1.1rem 0; border: 0; border-bottom: 1px solid rgb(255 255 255 / .25); background: none; color: inherit; font: 500 1.35rem var(--display); text-align: left; cursor: pointer; }
 }
-@media (min-width: 761px) { .sidebar .menuClose { display: none; } }
 </style>
 </head>
 <body>
@@ -44,13 +43,22 @@ dd { font-weight: 600; overflow-wrap: anywhere; }
 	{% for notice in notices %}<p class="notice" role="status">{{ notice }}</p>{% endfor %}
 {% endmacro %}
 
-<div class="topbar">
-	<a class="logo" href="/cabinet">CHOST</a>
-	<button type="button" class="menuToggle" popovertarget="menu" aria-label="Меню"><span></span></button>
-</div>
+<header class="siteHeader appHeader">
+	<div class="wrap">
+		<a class="logo" href="/cabinet">CHOST</a>
+		<button type="button" class="menuToggle" popovertarget="menu" aria-label="Меню"><span></span></button>
+		<nav id="menu" popover>
+			<button type="button" class="menuToggle menuClose" popovertarget="menu" popovertargetaction="hide" aria-label="Закрити меню"><span></span></button>
+	<a href="/cabinet" {{ view in ['sites', 'site'] ? 'aria-current="page"' }}>Мої сайти</a>
+	<a href="/cabinet/new" {{ view == 'new' ? 'aria-current="page"' }}>Новий сайт</a>
+	<a href="/cabinet/settings" {{ view == 'settings' ? 'aria-current="page"' }}>Налаштування</a>
+	<a href="{{ panel_url }}" target="_blank" rel="noopener">VistaPanel ↗</a>
+		<form method="post" action="/cabinet/logout"><input type="hidden" name="token" value="{{ token }}"><button class="out">Вийти</button></form>
+		</nav>
+	</div>
+</header>
 <div class="app">
-<nav class="sidebar" id="menu" popover>
-	<button type="button" class="menuToggle menuClose" popovertarget="menu" popovertargetaction="hide" aria-label="Закрити меню"><span></span></button>
+<nav class="sidebar">
 	<a class="logo" href="/cabinet">CHOST</a>
 	<a href="/cabinet" {{ view in ['sites', 'site'] ? 'aria-current="page"' }}>Мої сайти</a>
 	<a href="/cabinet/new" {{ view == 'new' ? 'aria-current="page"' }}>Новий сайт</a>
