@@ -2,81 +2,8 @@
 
 {% block main %}
 <main>
-<section class="band soft">
-  <div class="wrap split">
-    <div class="card">
-      <h2>Зареєструватися на хостингу</h2>
-      <p>Зареєструйте акаунт CHOST, щоб отримати безкоштовний сайт.</p>
-      <form action="https://ifastnet.com/register.php" class="contactForm" id="contactForm" method="post" name="signup">
-<div class="form-group">
-<label for="mod_signup_username">Ім'я користувача</label>
-<input class="form-control" id="mod_signup_username" maxlength="16" name="username" onkeyup="return ismaxlength(this)" placeholder="ім'я користувача" size="30" type="text"/>
-</div>
-<div class="form-group">
-<label for="password-input">Пароль</label>
-<div class="password"><input class="form-control" id="password-input" maxlength="24" name="password" onkeyup="return ismaxlength(this)" placeholder="пароль" size="30" type="password"/><button aria-label="Пароль" class="password-control" onclick="show_hide_password(this)" type="button">👁</button></div>
-</div>
-<div class="form-group">
-<label for="mod_signup_email">Електронна адреса</label>
-<input class="form-control" id="mod_signup_email" name="email" placeholder="електронна адреса" size="30" type="email"/>
-</div>
-<div class="form-group">
-<label for="mod_login_plan_name">Тарифний план</label>
-<select class="form-control" id="mod_login_plan_name" name="plan_name" rows="10" size="1">
-<option value="Eco Chost">Еко-хостинг Chost</option>
-<option value="Unlimited Chost">Безліміт Chost</option>
-</select>
-</div>
-<div class="form-group">
-<label for="mod_login_website_category">Категорія сайту</label>
-<select class="form-control" id="mod_login_website_category" name="website_category" rows="10" size="1">
-<option>Персональний</option>
-<option>Бізнес</option>
-<option>Хобі</option>
-<option>Медіа</option>
-<option>Форум</option>
-<option>Для дорослих</option>
-<option>Знайомства</option>
-<option>Ігри</option>
-<option>Програмне забезпечення</option>
-<option>Тестовий</option>
-</select>
-</div>
-<div class="form-group">
-<label for="mod_login_website_language">Мова сайту</label>
-<select class="form-control" id="mod_login_website_language" name="website_language" rows="10" size="1">
-<option>Українська</option>
-<option>Російська</option>
-<option>Англійська</option>
-<option>Багатомовний</option>
-<option>Інша</option>
-</select>
-</div>
-<div class="form-group">
-<label for="mod_signup_seckey">Захисний код</label>
-<input name="id" type="hidden" value="{{ registration_id }}"/>
-<div class="captcha"><img alt="Зображення із захисним кодом" height="90px;" src="https://ifastnet.com/image.php?id={{ registration_id }}" width="200px;"/></div>
-</div>
-<div class="form-group">
-<label for="mod_signup_seckey_number">Введіть захисний код</label>
-<input autocomplete="off" class="form-control" id="mod_signup_seckey_number" name="number" placeholder="захисний код" size="30" type="text"/>
-</div>
-<div class="form-group">
-<p>Натискаючи кнопку «Зареєструватися», Ви погоджуєтесь із нашої <a href="https://cssm-group.orgfree.com/licenses/CPLFS_CHOST/" target="_blank">Політикою конфіденційності</a> і <a href="https://byet.host/terms-of-service/" target="_blank">Угодою про використання</a></p>
-</div>
-<input class="btn" name="submit" target="_blank" type="submit" value="ЗАРЕЄСТРУВАТИСЯ"/>
-</form>
-    </div>
-    <div>
-      <h2>Корисне інфо</h2>
-      <ul class="info">
-        <li><h3>У вас є акаунт?</h3><p>Якщо у вас є акаунт, то ввійдіть у нього <u><a href="/uk/login/">тут</a></u>.</p></li>
-        <li><h3>Для використання власного домену.</h3><p>Якщо ви хочете використовувати своє власне доменне ім’я від третіх осіб (безкоштовне або куплене за гроші), будь ласка, не забудьте замінити сервери доменних імен на наші:<br/><b>ns1.{{ control_panel_url }}</b><br/><b>ns2.{{ control_panel_url }}</b></p></li>
-        <li><h3>Не можете знайти підтвердження електронної пошти?</h3><p>Якщо ви не можете знайти підтвердження електронної пошти, то перевірте папку "Спам" (інші сервіси пошти підписують по-іншому) в електронній пошті.</p></li>
-        <li><h3>Зверніть увагу!</h3><p>Наступні кроки "підтвердження" електронної пошти будуть виключно англійською мовою.</p></li>
-      </ul>
-    </div>
-  </div>
-</section>
+	<section class="band soft">
+		{% include 'components/account_auth.html.twig' %}
+	</section>
 </main>
 {% endblock %}

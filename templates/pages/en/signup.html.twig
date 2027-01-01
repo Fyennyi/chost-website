@@ -2,80 +2,8 @@
 
 {% block main %}
 <main>
-<section class="band soft">
-  <div class="wrap split">
-    <div class="card">
-      <h2>Register for hosting</h2>
-      <p>Register hosting CHOST to get a free site.</p>
-      <form action="https://ifastnet.com/register.php" class="contactForm" id="contactForm" method="post" name="signup">
-<div class="form-group">
-<label for="mod_signup_username">Username</label>
-<input class="form-control" id="mod_signup_username" maxlength="16" name="username" onkeyup="return ismaxlength(this)" placeholder="user-name.{{ control_panel_url }}" size="30" type="text" value=""/>
-</div>
-<div class="form-group">
-<label for="password-input">Password</label>
-<div class="password"><input class="form-control" id="password-input" maxlength="24" name="password" onkeyup="return ismaxlength(this)" size="30" type="password"/><button aria-label="Password" class="password-control" onclick="show_hide_password(this)" type="button">👁</button></div>
-</div>
-<div class="form-group">
-<label for="mod_signup_email">Email</label>
-<input class="form-control" id="mod_signup_email" name="email" placeholder=" " size="30" type="email" value=""/>
-</div>
-<div class="form-group">
-<label for="mod_login_plan_name">Tariff plan</label>
-<select class="form-control" id="mod_login_plan_name" name="plan_name" rows="10" size="1">
-<option value="Eco Chost">Eco Chost</option>
-<option value="Unlimited Chost">Unlimited Chost</option>
-</select>
-</div>
-<div class="form-group">
-<label for="mod_login_website_category">Site category</label>
-<select class="form-control" id="mod_login_website_category" name="website_category" rows="10" size="1">
-<option>Personal</option>
-<option>Business</option>
-<option>Hobby</option>
-<option>Media</option>
-<option>Forum</option>
-<option>Adult</option>
-<option>Dating</option>
-<option>Games</option>
-<option>Software</option>
-<option>Test</option>
-</select>
-</div>
-<div class="form-group">
-<label for="mod_login_website_language">Site language</label>
-<select class="form-control" id="mod_login_website_language" name="website_language" rows="10" size="1">
-<option>Ukrainian</option>
-<option>Russian</option>
-<option>English</option>
-<option>Multilingual</option>
-<option>Another</option>
-</select>
-</div>
-<div class="form-group">
-<label for="mod_signup_seckey">Security code</label>
-<input name="id" type="hidden" value="{{ registration_id }}"/>
-<div class="captcha"><img alt="Image with security code" height="90px;" src="https://ifastnet.com/image.php?id={{ registration_id }}" width="200px;"/></div>
-</div>
-<div class="form-group">
-<label for="mod_signup_seckey_number">Enter the security code</label>
-<input class="form-control" id="mod_signup_seckey_number" name="number" size="30" type="text"/>
-</div>
-<div class="form-group">
-<p>By clicking the "Register" button, you agree to our <a href="https://cssm-group.orgfree.com/licenses/CPLFS_CHOST/" target="_blank">Privacy Policy</a> and <a href="https://byet.host/terms-of-service/" target="_blank">Term of Use</a></p>
-</div>
-<input class="btn" name="submit" target="_blank" type="submit" value="REGISTER"/>
-</form>
-    </div>
-    <div>
-      <h2>Useful info</h2>
-      <ul class="info">
-        <li><h3>Do you have an account?</h3><p>If you have an account, log in <u><a href="/en/login/">here</a></u>.</p></li>
-        <li><h3>To use your own domain.</h3><p>If you want to use your own domain name from third parties (free or purchased for money), please do not forget to replace the domain name servers with ours:<br/><b>ns1.{{ control_panel_url }}</b><br/><b>ns2.{{ control_panel_url }}</b></p></li>
-        <li><h3>Can't find the email confirmation?</h3><p>If you can't find the email confirmation, check the "Spam" folder (other mail services sign differently) in the email.</p></li>
-      </ul>
-    </div>
-  </div>
-</section>
+	<section class="band soft">
+		{% include 'components/account_auth.html.twig' %}
+	</section>
 </main>
 {% endblock %}

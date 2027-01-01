@@ -2,71 +2,8 @@
 
 {% block main %}
 <main>
-<section class="band soft">
-  <div class="wrap split">
-    <div class="card">
-      <h2>Log in to the VistaPanel control panel</h2>
-      <p>Log in to your VistaPanel control panel to learn more about and set up your account.</p>
-      <form action="{{ control_panel_url }}/login.php" class="contactForm" id="contactForm" method="post" name="login">
-<div class="form-group">
-<label for="mod_login_username">Username</label>
-<input class="form-control" id="mod_login_username" name="uname" placeholder=" " type="text" value="aooss_"/>
-</div>
-<div class="form-group">
-<label for="password-input">Password</label>
-<div class="password"><input class="form-control" id="password-input" name="passwd" placeholder=" " type="password"/><button aria-label="Password" class="password-control" onclick="show_hide_password(this)" type="button">👁</button></div>
-</div>
-<div class="form-group">
-<label for="mod_cpanel_language">Control panel language</label>
-<select class="form-control" id="mod_cpanel_language" name="language" rows="10" size="1">
-<option selected="selected" value="English">Automatic: English</option>
-<option value="Belarusian">Беларуская</option>
-<option value="English">English</option>
-<option value="Polish">Polskie</option>
-<option value="Russian">Русский</option>
-<option value="Ukrainian">Українська</option>
-</select>
-</div>
-{% if hcaptcha_site_key %}
-<p class="notice" id="login-hcaptcha-error" role="alert" hidden>Could not verify the request. Refresh the page and try again.</p>
-<script>
-  async function onLoginCaptchaVerified(token) {
-    const error = document.getElementById('login-hcaptcha-error');
-    try {
-      const response = await fetch('{{ path('hcaptcha_verify') }}', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token })
-      });
-      if (!response.ok) throw new Error();
-      HTMLFormElement.prototype.submit.call(document.getElementById('contactForm'));
-    } catch {
-      error.hidden = false;
-      if (window.hcaptcha) window.hcaptcha.reset();
-    }
-  }
-  function onLoginCaptchaError() {
-    document.getElementById('login-hcaptcha-error').hidden = false;
-  }
-</script>
-<input name="submit" type="hidden" value="Login"/>
-<input class="btn h-captcha" data-callback="onLoginCaptchaVerified" data-error-callback="onLoginCaptchaError" data-sitekey="{{ hcaptcha_site_key|e('html_attr') }}" data-size="invisible" type="submit" value="LOGIN"/>
-<p class="captcha-disclosure"><small>This form is protected by hCaptcha. The <a href="https://www.hcaptcha.com/privacy">Privacy Policy</a> and <a href="https://www.hcaptcha.com/terms">Terms</a> apply.</small></p>
-{% else %}
-<input name="submit" type="hidden" value="Login"/>
-<input class="btn" type="submit" value="LOGIN"/>
-{% endif %}
-</form>
-    </div>
-    <div>
-      <h2>Useful info</h2>
-      <ul class="info">
-        <li><h3>Can't log in?</h3><p>Maybe you forgot your password? <u><a href="https://panel.byethost.com/lostpassword.php">Reset password</a></u>.</p></li>
-        <li><h3>Is the login form not working?</h3><p>If you can't log in to your account via the form on this page, try it <u><a href="{{ control_panel_url }}/">log in here</a></u>.</p></li>
-        <li><h3>Don't have an account?</h3><p><u><a href="/en/signup/">Create an account here</a></u>.</p></li>
-      </ul>
-    </div>
-  </div>
-</section>
+	<section class="band soft">
+		{% include 'components/account_auth.html.twig' %}
+	</section>
 </main>
 {% endblock %}

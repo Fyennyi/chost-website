@@ -2,71 +2,8 @@
 
 {% block main %}
 <main>
-<section class="band soft">
-  <div class="wrap split">
-    <div class="card">
-      <h2>Войти в панель управления VistaPanel</h2>
-      <p>Войдите в свою панель управления VistaPanel, чтобы узнать больше об аккаунте и настройте его.</p>
-      <form action="{{ control_panel_url }}/login.php" class="contactForm" id="contactForm" method="post" name="login">
-<div class="form-group">
-<label for="mod_login_username">Имя пользователя</label>
-<input class="form-control" id="mod_login_username" name="uname" placeholder=" " type="text" value="aooss_"/>
-</div>
-<div class="form-group">
-<label for="password-input">Пароль</label>
-<div class="password"><input class="form-control" id="password-input" name="passwd" placeholder=" " type="password"/><button aria-label="Пароль" class="password-control" onclick="show_hide_password(this)" type="button">👁</button></div>
-</div>
-<div class="form-group">
-<label for="mod_cpanel_language">Язык панели управления</label>
-<select class="form-control" id="mod_cpanel_language" name="language" rows="10" size="1">
-<option hidden="" value="Russian">Автоматически: Русский</option>
-<option value="Belarusian">Беларуская</option>
-<option value="English">English</option>
-<option value="Polish">Polskie</option>
-<option value="Russian">Русский</option>
-<option value="Ukrainian">Українська</option>
-</select>
-</div>
-{% if hcaptcha_site_key %}
-<p class="notice" id="login-hcaptcha-error" role="alert" hidden>Не удалось проверить запрос. Обновите страницу и попробуйте ещё раз.</p>
-<script>
-  async function onLoginCaptchaVerified(token) {
-    const error = document.getElementById('login-hcaptcha-error');
-    try {
-      const response = await fetch('{{ path('hcaptcha_verify') }}', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token })
-      });
-      if (!response.ok) throw new Error();
-      HTMLFormElement.prototype.submit.call(document.getElementById('contactForm'));
-    } catch {
-      error.hidden = false;
-      if (window.hcaptcha) window.hcaptcha.reset();
-    }
-  }
-  function onLoginCaptchaError() {
-    document.getElementById('login-hcaptcha-error').hidden = false;
-  }
-</script>
-<input name="submit" type="hidden" value="Login"/>
-<input class="btn h-captcha" data-callback="onLoginCaptchaVerified" data-error-callback="onLoginCaptchaError" data-sitekey="{{ hcaptcha_site_key|e('html_attr') }}" data-size="invisible" type="submit" value="ВОЙТИ"/>
-<p class="captcha-disclosure"><small>Эту форму защищает hCaptcha. Применяются <a href="https://www.hcaptcha.com/privacy">Политика конфиденциальности</a> и <a href="https://www.hcaptcha.com/terms">Условия использования</a>.</small></p>
-{% else %}
-<input name="submit" type="hidden" value="Login"/>
-<input class="btn" type="submit" value="ВОЙТИ"/>
-{% endif %}
-</form>
-    </div>
-    <div>
-      <h2>Полезная инфа</h2>
-      <ul class="info">
-        <li><h3>Не можете войти?</h3><p>Возможно вы забыли пароль? <u><a href="https://panel.byethost.com/lostpassword.php">Сбросить пароль</a></u>.</p></li>
-        <li><h3>Не работает форма входа?</h3><p>Если вы не можете войти в аккаунт через форму на этой странице, то попробуйте <u><a href="{{ control_panel_url }}/">войти здесь</a></u>.</p></li>
-        <li><h3>Не имеете аккаунта?</h3><p><u><a href="/ru/signup/">Создать аккаунт здесь</a></u>.</p></li>
-      </ul>
-    </div>
-  </div>
-</section>
+	<section class="band soft">
+		{% include 'components/account_auth.html.twig' %}
+	</section>
 </main>
 {% endblock %}
