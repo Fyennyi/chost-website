@@ -8,6 +8,11 @@ services:
       APP_DEBUG: "0"
       APP_SECRET: ${APP_SECRET:?Set APP_SECRET in .env.deploy}
       SITE_CONTROL_PANEL_URL: ${SITE_CONTROL_PANEL_URL:-https://cpanel.chost.pp.ua}
+      MOFH_API_USERNAME: ${MOFH_API_USERNAME:-}
+      MOFH_API_KEY: ${MOFH_API_KEY:-}
+      MOFH_PLAN: ${MOFH_PLAN:-}
+    volumes:
+      - cabinet_data:/srv/app/var/data
     expose:
       - "9000"
     restart: unless-stopped
@@ -31,4 +36,5 @@ services:
 
 volumes:
   caddy_data:
+  cabinet_data:
   caddy_config:
