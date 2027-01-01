@@ -13,7 +13,8 @@ FROM php:8.4-fpm-alpine AS php
 
 WORKDIR /srv/app
 COPY --from=build --chown=www-data:www-data /srv/app /srv/app
-RUN mkdir -p var/cache var/log \
+RUN docker-php-ext-install pdo_sqlite simplexml \
+	&& mkdir -p var/cache var/log var/data \
 	&& chown -R www-data:www-data var
 
 ENV APP_ENV=prod \
