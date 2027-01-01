@@ -2,9 +2,19 @@
 
 {% block main %}
 <main id="contents" class="site-contnts">
-	<section class="row contact-form-section">
+	<section class="terms-section">
 		<div class="container">
-			<iframe src="https://ifastnet.com/terms.html" title="{{ 'meta.terms.title'|trans }}" frameborder="0" scrolling="auto" width="100%" height="800" style="min-height: 80vh; border: 0" marginwidth="0" marginheight="0"></iframe>
+			<div class="terms-intro">
+				<div>
+					<p class="terms-eyebrow">iFastNet</p>
+					<h2>Умови хостингового сервісу</h2>
+					<p>Оригінальний документ надає хостинг-провайдер. Його можна прочитати тут або відкрити окремо.</p>
+				</div>
+				<a class="btn btn-primary" href="https://ifastnet.com/terms.html" target="_blank" rel="noopener">Відкрити документ</a>
+			</div>
+			<div class="terms-frame">
+				<iframe src="https://ifastnet.com/terms.html" title="{{ 'meta.terms.title'|trans }}" frameborder="0" scrolling="auto" width="100%" height="800" style="min-height: 80vh; border: 0" marginwidth="0" marginheight="0"></iframe>
+			</div>
 		</div>
 	</section>
 </main>
