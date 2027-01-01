@@ -1,320 +1,145 @@
 {% extends 'base.html.twig' %}
 
 {% block main %}
-<main id="contents" class="site-contnts">
+<main>
+<section class="band hero tint-cyan">
+  <span class="cube cube-a"></span><span class="cube cube-b"></span>
+  <div class="wrap">
+    <h1>Unlimited hosting</h1>
+    <p class="lead"><strong>More than a hundred websites</strong> depend on our <strong>hosting</strong> and <strong>cloud services</strong>.</p>
+    <a href="#plan-list" class="btn">SEE PLANS</a>
+    <form class="address" method="post" action="https://ifastnet.com/portal/domainchecker.php" target="_blank">
+      <label for="domain"><strong>Find the domain of your dreams</strong></label>
+      <input name="token" type="hidden" value="95865d5db41adbae256bfa7631a03a22a2c889cf"/>
+      <input name="direct" type="hidden" value="true"/>
+      <div class="address-row">
+        <input type="text" id="domain" name="domain" autocomplete="off" spellcheck="false">
+        <input type="submit" class="btn" value="SEARCH">
+      </div>
+      <p class="prices">.com <strong>$12.99</strong> .net <strong>$12.99</strong> .org <strong>$12.99</strong> .biz <strong>$12.99</strong></p>
+    </form>
+  </div>
+</section>
 
-				<div class="home-slider">
-					<div class="item" data-slide="/assets/images/slide1.jpg">
-						<div class="container">
-							<div class="row">
-								<div class="col-sm-11 col-md-8 col-lg-7">
-									<h2 class="slide-title">Free website hosting</h2>
-									<p>Start with PHP, MySQL and the VistaPanel control panel.</p>
-									<a href="{{ path('site_page', {'_locale': 'en', 'page': 'signup'}) }}" class="btn btn-primary">Create an account</a>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="item" data-slide="/assets/images/slide2.jpg">
-						<div class="container">
-							<div class="row">
-								<div class="col-sm-8 col-md-7 col-lg-6">
-									<h2 class="slide-title slide-title2"><strong>Unlimited hosting</strong></h2>
-									<h3><strong>More than a hundred websites</strong> depend on our <strong>hosting</strong> and <strong>cloud services</strong>.</h3>
-									<ul class="nav slide-flist">
-										<li>24/7 customer support</li>
-										<li>∞ domain hosting</li>
-										<li>PHP7 tools</li>
-										<li>∞ disk space</li>
-										<li>MySQL databases</li>
-										<li>∞ monthly bandwidth</li>
-									</ul>
-									<a href="#plan-list" class="btn btn-primary">SEE PLANS</a>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
+<section class="band tint-green">
+  <div class="wrap split">
+    <div>
+      <h2>Excellent hosting services from CHOST fast, reliable & easy to use.</h2>
+      <p>We are specialists in the field of free hosting services using cluster server technology, which operates on the basis of one of the largest hosting organizations on the Internet. Sign up here for fast free PHP and MySQL hosting, including a free subdomain. The powerful, easy-to-use control panel provided to manage your website contains hundreds of features, including a website designer, an automatic script installer, and an electronic tool.</p>
+      <p>Our iFastNet hosting platform is the only one in the world that automatically includes an HTL HTTPS certificate for each domain name. This means that all websites on our servers have https protection for extra security and better search engine rankings!</p>
+      <p><strong>Matthew Sokolovsky</strong><br>Co-founder of hosting <strong>CHOST</strong>, tester</p>
+    </div>
+    <div class="portfolioItem">
+      <ul class="marked">
+        <li><strong>Fast &amp; easy</strong> hosting for WordPress</li>
+        <li>One-click <strong>Softaculous</strong> script installer</li>
+        <li>All-in-one <strong>VistaPanel</strong> control panel</li>
+        <li><strong>∞</strong> domain hosting</li>
+        <li><strong>∞ monthly</strong> bandwidth</li>
+        <li><strong>∞</strong> disk space</li>
+        <li><strong>24/7</strong> customer support</li>
+      </ul>
+      <p>Price from <span class="price">0<sup> USD</sup><sub> /forever</sub></span></p>
+      <a href="/en/signup/" class="btn">Choose a plan <strong>Unlimited Chost</strong></a>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="marked grid" style="margin-top:2.5rem">
+        <li>24/7 customer support</li>
+        <li>∞ domain hosting</li>
+        <li>PHP7 tools</li>
+        <li>∞ disk space</li>
+        <li>MySQL databases</li>
+        <li>∞ monthly bandwidth</li>
+    </ul>
+  </div>
+</section>
 
-				<form class="row domain-search bg-pblue" method="post" action="https://ifastnet.com/portal/domainchecker.php" target="_blank">
-					<div class="container">
-						<div class="row">
-							<div class="col-md-3">
-								<h2 class="form-title">Find a domain <strong>for your site</strong></h2>
-								<p>Check whether a domain name is available.</p>
-							</div>
-							<div class="col-md-9">
-								<div class="input-group">
-									<input type="hidden" name="token" value="95865d5db41adbae256bfa7631a03a22a2c889cf">
-									<input class="form-control" type="text" name="domain" value="" size="40" placeholder="example.com" aria-label="Domain name" required>
-									<input type="hidden" name="direct" value="true">
-									<span class="input-group-addon"><input type="submit" id="Submit" value="SEARCH" class="btn btn-primary"></span>
-								</div>
-								<p>.com <strong>$12.99</strong>.net <strong>$12.99</strong>.org <strong>$12.99</strong>.biz <strong>$12.99</strong></p>
-							</div>
-						</div>
-					</div>
-				</form>
+<section class="band tint-blue">
+  <div class="wrap">
+    <h2>What do you value us for?</h2>
+    <p>We have gained extensive experience</p>
+    <div class="grid grid-2">
+      <div class="portfolioItem"><h3>Customer value</h3><p>As your site becomes popular, and when you are ready to upgrade, you will get the best VPS and dedicated plans, a powerful cPanel control panel, at discounted prices!</p></div>
+      <div class="portfolioItem"><h3>Reliable service</h3><p>Don't like to wait for hours, or even days, to get the technical support you need? So do we! That's why we provide a fast response support service around the clock.</p></div>
+      <div class="portfolioItem"><h3>Fast servers</h3><p>We have a powerful cluster of web servers connected together to act as one giant server. The combination of the power of several servers creates lightning speed of the website and resistance to failures.</p></div>
+      <div class="portfolioItem"><h3>Constant updating</h3><p>We have added an automatic script installer to VistaPanel especially for you to make your life easier. That's why the most popular programs in Softacolous are updated every day.</p></div>
+    </div>
+  </div>
+</section>
 
-				<section class="row hosting-services-tabs-section">
-					<div class="container">
-						<div class="tab-content hst-contents">
-							<div role="tabpanel" class="tab-pane active" id="hst-1">
-								<div class="row">
-									<div class="col-md-7">
-										<h3 class="au-title">Excellent <strong>hosting services</strong> from CHOST <strong>fast, reliable</strong> & <strong>easy to use</strong>.</h3>
-										<p>We are specialists in the field of free hosting services using cluster server technology, which operates on the basis of one of the largest hosting organizations on the Internet. Sign up here for fast free PHP and MySQL hosting, including a free subdomain. The powerful, easy-to-use control panel provided to manage your website contains hundreds of features, including a website designer, an automatic script installer, and an electronic tool.</p>
-										<p>Our iFastNet hosting platform is the only one in the world that automatically includes an HTL HTTPS certificate for each domain name. This means that all websites on our servers have https protection for extra security and better search engine rankings!</p>
-										<div class="media service-quote">
-											<!--
-											<div class="media-left"><a href="#" class="media-object"><img src="/assets/images/service-quote.png" alt="Co-founder" class="img-circle"></a></div>
-											-->
-											<div class="media-body">
-												<h4>Matthew Sokolovsky</h4>
-												<h5>Co-founder of hosting <strong>CHOST</strong>, tester</h5>
-											</div>
-											<div class="media-right"><span class="media-object"><img src="/assets/icons/service-quote2.png" alt="CHOST service offer"></span></div>
-										</div>
-									</div>
-									<div class="col-md-5 col-plan" id="hst-plan">
-										<div class="hst-plan row">
-											<ul class="plan-list nav">
-												<li><i class="fa fa-bolt"></i><strong>Fast &amp; easy</strong> hosting for WordPress</li>
-												<li><i class="fa fa-mouse-pointer"></i>One-click <strong>Softaculous</strong> script installer</li>
-												<li><i class="fa fa-gear"></i>All-in-one <strong>VistaPanel</strong> control panel</li>
-												<li><i class="fa fa-tachometer"></i><strong>∞</strong> domain hosting</li>
-												<li><i class="fa fa-gear"></i><strong>∞ monthly</strong> bandwidth</li>
-												<li><i class="fa fa-gear"></i><strong>∞</strong> disk space</li>
-												<li><i class="fa fa-life-bouy"></i><strong>24/7</strong> customer support</li>
-											</ul>
-											<div class="media hst-plan-price">
-												<div class="media-body">Price from <span class="price">0<sup> USD</sup><sub> /forever</sub></span></div>
-												<div class="media-right"><a href="/en/signup/" class="btn btn-default">Choose a plan <strong>Unlimited Chost</strong></a></div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</section>
+<section class="band tint-cream" id="plan-list">
+  <div class="wrap">
+    <h2>Tariff plans</h2>
+    <p>Tariff price of services in the plans</p>
+    <div class="grid">
+      <div class="portfolioItem">
+        <h3>Eco Chost</h3>
+        <ul class="marked">
+          <li><strong>10 GB</strong> bandwidth</li>
+          <li><strong>500 MB</strong> of disk space</li>
+          <li><strong>Easy</strong> VistaPanel with Softaculous</li>
+          <li><strong>99.9%</strong> uptime</li>
+          <li>Support service <strong>24/7</strong></li>
+          <li>Connect <strong>4</strong> domains and subdomains</li>
+        </ul>
+        <span class="price"><sup>$ </sup>0,00 <sub>per month</sub></span>
+        <a href="/en/signup/" target="_blank" rel="noopener" class="btn">Choose a plan</a>
+      </div>
+      <div class="portfolioItem">
+        <h3>Unlimited Chost</h3>
+        <ul class="marked">
+          <li><strong>Unlimited monthly</strong> bandwidth</li>
+          <li><strong>Unlimited</strong> disk space</li>
+          <li><strong>Easy</strong> VistaPanel with Softaculous</li>
+          <li><strong>99.9%</strong> uptime</li>
+          <li>Support service <strong>24/7</strong></li>
+          <li>Connect <strong>unlimited</strong> domains and subdomains</li>
+        </ul>
+        <span class="price"><sup>$ </sup>0.00 <sub>per month</sub></span>
+        <a href="/en/signup/" target="_blank" rel="noopener" class="btn">Choose a plan</a>
+      </div>
+      <div class="portfolioItem">
+        <h3>Super premium</h3>
+        <ul class="marked">
+          <li><strong>250 GB</strong> bandwidth</li>
+          <li><strong>∞</strong> disk space</li>
+          <li><strong>New &amp; Light</strong> cPanel with Softaculous</li>
+          <li><strong>99.9%</strong> uptime</li>
+          <li>Support service <strong>24/7</strong></li>
+          <li><strong>6</strong> free domains</li>
+        </ul>
+        <span class="price"><sup>$ </sup>4,99 <sub>per month</sub></span>
+        <a href="https://ifastnet.com/portal/cart.php?a=add&pid=1" target="_blank" rel="noopener" class="btn">Choose a plan</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-				<section class="row why-choose-us">
-					<div class="container">
-						<div class="row section-title text-center">
-							<h2>What do you value us for?</h2>
-							<p>We have gained extensive experience</p>
-						</div>
-						<div class="row">
-							<div class="col-sm-6 col-md-4 why-to-choose">
-								<div class="row wtc-inner text-center">
-									<div class="row wtc-icon"><img src="/assets/icons/wc1.png" alt="Customer value"></div>
-									<h2 class="h4 wtc-title">Customer value</h2>
-									<p>As your site becomes popular, and when you are ready to upgrade, you will get the best VPS and dedicated plans, a powerful cPanel control panel, at discounted prices!</p>
-								</div>
-							</div>
-							<div class="col-sm-6 col-md-4 why-to-choose">
-								<div class="row wtc-inner text-center">
-									<div class="row wtc-icon"><img src="/assets/icons/wc2.png" alt="Reliable service"></div>
-									<h2 class="h4 wtc-title">Reliable service</h2>
-									<p>Don't like to wait for hours, or even days, to get the technical support you need? So do we! That's why we provide a fast response support service around the clock.</p>
-								</div>
-							</div>
-							<div class="col-sm-6 col-md-4 why-to-choose">
-								<div class="row wtc-inner text-center">
-									<div class="row wtc-icon"><img src="/assets/icons/wc4.png" alt="Fast servers"></div>
-									<h2 class="h4 wtc-title">Fast servers</h2>
-									<p>We have a powerful cluster of web servers connected together to act as one giant server. The combination of the power of several servers creates lightning speed of the website and resistance to failures.</p>
-								</div>
-							</div>
-							<div class="col-sm-6 col-md-4 why-to-choose">
-								<div class="row wtc-inner text-center">
-									<div class="row wtc-icon"><img src="/assets/icons/wc5.png" alt="Constant updating"></div>
-									<h2 class="h4 wtc-title">Constant updating</h2>
-									<p>We have added an automatic script installer to VistaPanel especially for you to make your life easier. That's why the most popular programs in Softacolous are updated every day.</p>
-								</div>
-							</div>
-						</div>
-					</div>
-				</section>
+<section class="band tint-violet">
+  <div class="wrap">
+    <h2>Customer feedback</h2>
+    <div class="split quotes">
+      <figure>
+        <blockquote><em>Your web hosting has helped me grow my business. From now on I sell homemade products in the online store. In general, it turned out cheap: I only pay for a place on the server, because my domain is free. I have not seen a better alternative!</em></blockquote>
+        <figcaption><strong>Katerina Slobodyanik</strong><br>CEO, local business</figcaption>
+      </figure>
+      <figure>
+        <blockquote><em>This hosting is just a bomb. It has no ads or viruses, and loads quickly.</em></blockquote>
+        <figcaption><strong>Artem Dadashyants</strong><br>Programmer, media correspondent</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-				<section class="row pricing-tabs-section" id="plan-list">
-					<div class="container">
-						<div class="row section-title text-center">
-							<h2>Tariff plans</h2>
-							<p>Tariff price of services in the plans</p>
-						</div>
-						<div class="tab-content pricing-tab-contents">
-							<div role="tabpanel" class="tab-pane active fade in" id="pricing-tab1">
-								<div class="row">
-									<div class="col-sm-4 pricing-plan green">
-										<div class="pp-inner row">
-											<h2 class="h4 pp-title">Eco Chost</h2>
-											<ul class="nav pp-list">
-												<li><strong>10 GB</strong> bandwidth</li>
-												<li><strong>500 MB</strong> of disk space</li>
-												<li><strong>Easy</strong> VistaPanel with Softaculous</li>
-												<li><strong>99.9%</strong> uptime</li>
-												<li>Support service <strong>24/7</strong></li>
-												<li>Connect <strong>4</strong> domains and subdomains</li>
-											</ul>
-											<div class="media hst-plan-price">
-												<div class="media-body">
-													<span class="price"><sup>$ </sup>0,00 <sub>per month</sub></span>
-												</div>
-												<div class="media-right"><a href="/en/signup/" target="_blank" class="btn btn-default">Choose a plan</a></div>
-											</div>
-										</div>
-									</div>
-									<div class="col-sm-4 pricing-plan">
-										<div class="pp-inner row">
-											<h2 class="h4 pp-title">Unlimited Chost</h2>
-											<ul class="nav pp-list">
-												<li><strong>Unlimited monthly</strong> bandwidth</li>
-												<li><strong>Unlimited</strong> disk space</li>
-												<li><strong>Easy</strong> VistaPanel with Softaculous</li>
-												<li><strong>99.9%</strong> uptime</li>
-												<li>Support service <strong>24/7</strong></li>
-												<li>Connect <strong>unlimited</strong> domains and subdomains</li>
-											</ul>
-											<div class="media hst-plan-price">
-												<div class="media-body">
-													<span class="price"><sup>$ </sup>0.00 <sub>per month</sub></span>
-												</div>
-												<div class="media-right"><a href="/en/signup/" target="_blank" class="btn btn-default">Choose a plan</a></div>
-											</div>
-										</div>
-									</div>
-									<!-- Does not fit in the layout
-									<div class="col-sm-4 pricing-plan primary">
-										<div class="pp-inner row">
-											<h2 class="h4 pp-title">Starter</h2>
-											<ul class="nav pp-list">
-												<li><strong>250 GB</strong> bandwidth</li>
-												<li><strong>5 GB</strong> disk space</li>
-												<li><strong>New &amp; Light</strong> cPanel from Softaculous</li>
-												<li><strong>99.9%</strong> uptime</li>
-												<li>Support service <strong>24/7</strong></li>
-												<li><strong>1</strong> free domain</li>
-											</ul>
-											<div class="media hst-plan-price">
-												<div class="media-body">
-													<span class="price"><sup>$ </sup>19,9 <sub>in a year</sub></span>
-												</div>
-												<div class="media-right"><a href="https://ifastnet.com/portal/cart.php?a=add&pid=78" target="_blank" class="btn btn-default">Choose a plan</a></div>
-											</div>
-										</div>
-									</div>
-									-->
-									<div class="col-sm-4 pricing-plan blue">
-										<div class="pp-inner row">
-											<h2 class="h4 pp-title">Super premium</h2>
-											<ul class="nav pp-list">
-												<li><strong>250 GB</strong> bandwidth</li>
-												<li><strong>∞</strong> disk space</li>
-												<li><strong>New &amp; Light</strong> cPanel with Softaculous</li>
-												<li><strong>99.9%</strong> uptime</li>
-												<li>Support service <strong>24/7</strong></li>
-												<li><strong>6</strong> free domains</li>
-											</ul>
-											<div class="media hst-plan-price">
-												<div class="media-body">
-													<span class="price"><sup>$ </sup>4,99 <sub>per month</sub></span>
-												</div>
-												<div class="media-right"><a href="https://ifastnet.com/portal/cart.php?a=add&pid=1" target="_blank" class="btn btn-default">Choose a plan</a></div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</section>
-
-				<section class="row customer-testimonial-section">
-					<div class="container">
-						<div class="row section-title text-center">
-							<h2>Customer feedback</h2>
-						</div>
-						<div id="customer-testimonial" class="customer-testimonial carousel slide" data-ride="carousel">
-							<ol class="carousel-indicators ct-indicator imgv">
-								<li data-target="#customer-testimonial" data-slide-to="0"><img src="/assets/images/ct1.jpg" alt="Our client"></li>
-								<li data-target="#customer-testimonial" data-slide-to="1" class="active"><img src="/assets/images/ct3.jpg" alt="Our client"></li>
-							</ol>
-							<div class="carousel-inner" role="listbox">
-								<div class="item carousel-item" data-slide-no="0">
-									<p><em>Your web hosting has helped me grow my business. From now on I sell homemade products in the online store. In general, it turned out cheap: I only pay for a place on the server, because my domain is free. I have not seen a better alternative!</em></p>
-									<h3 class="ct-customer-name">Katerina Slobodyanik</h3>
-									<h5 class="ct-customer-title">CEO, local business</h5>
-								</div>
-								<div class="item carousel-item active" data-slide-no="1">
-									<p><em>This hosting is just a bomb. It has no ads or viruses, and loads quickly.</em></p>
-									<h3 class="ct-customer-name">Artem Dadashyants</h3>
-									<h5 class="ct-customer-title">Programmer, media correspondent</h5>
-								</div>
-							</div>
-						</div>
-						<ul class="carousel-indicators ct-indicator dotv">
-							<li data-target="#customer-testimonial" data-slide-to="0" class="myCarousel-target"></li>
-							<li data-target="#customer-testimonial" data-slide-to="1" class="myCarousel-target active"></li>
-							<!-- <li data-target="#customer-testimonial" data-slide-to="2" class="myCarousel-target"></li> -->
-						</ul>
-					</div>
-				</section>
-    
-				<!--
-				<section class="row latest-blogs">
-					<div class="container">
-						<div class="row section-title text-center">
-							<h2>Latest from Blog</h2>
-						</div>
-						<div class="row">
-							<div class="col-sm-4 latest-post">
-								<img src="/assets/images/lpost1.jpg" alt="A galley of type and scrambled it to make a type." class="img-responsive">
-								<div class="lp-inner row">
-									<ul class="lp-meta list-unstyled">
-										<li class="lp-cat"><em>in</em> <a href="#">data</a>, <a href="#">ssd</a>, <a href="#">intel</a></li>
-										<li class="lp-date"><a href="#">Feb 18, 2016</a></li>
-									</ul>
-									<a href="blog-post.html"><h2 class="lp-title">A galley of type and scrambled it to make a type.</h2></a>
-								</div>
-							</div>
-							<div class="col-sm-4 latest-post">
-								<img src="/assets/images/lpost2.jpg" alt="Lorem Ipsum has been the industry's standard." class="img-responsive">
-								<div class="lp-inner row">
-									<ul class="lp-meta list-unstyled">
-										<li class="lp-cat"><em>in</em> <a href="#">data</a>, <a href="#">ssd</a>, <a href="#">intel</a></li>
-										<li class="lp-date"><a href="#">Feb 18, 2016</a></li>
-									</ul>
-									<a href="blog-post.html"><h2 class="lp-title">Lorem Ipsum has been the industry's standard.</h2></a>
-								</div>
-							</div>
-							<div class="col-sm-4 latest-post">
-								<img src="/assets/images/lpost3.jpg" alt="A galley of type and scrambled it to make a type." class="img-responsive">
-								<div class="lp-inner row">
-									<ul class="lp-meta list-unstyled">
-										<li class="lp-cat"><em>in</em> <a href="#">data</a>, <a href="#">ssd</a>, <a href="#">intel</a></li>
-										<li class="lp-date"><a href="#">Feb 18, 2016</a></li>
-									</ul>
-									<a href="blog-post.html"><h2 class="lp-title">A galley of type and scrambled it to make a type.</h2></a>
-								</div>
-							</div>
-						</div>
-					</div>
-				</section>
-				-->
-
-				<section class="row client-logos">
-        <div class="container">
-						<div class="row section-title text-center">
-							<h2>Our customers</h2>
-						</div>
-						<div class="row">
-							<div class="col-sm-2 client-logo"><a href="http://f-fmedia.pp.ua/" data-toggle="tooltip" data-placement="top" title="F|F Media - Krasnopavlovsk media"><img src="/assets/images/client1.png" alt="Krasnopavlivske media"></a></div>
-							<div class="col-sm-2 client-logo"><a href="#" data-toggle="tooltip" data-placement="top" title="CSSM Devs"><img src="/assets/images/client2.png" alt="CSSM Devs"></a></div>
-						</div>
-        </div>
-				</section>
-
-			</main>
+<section class="band tint-grey">
+  <div class="wrap">
+    <h2>Our customers</h2>
+    <div class="clients">
+      <a href="http://f-fmedia.pp.ua/" title="F|F Media - Krasnopavlovsk media"><img alt="Krasnopavlivske media" src="/assets/images/client1.png"/></a>
+      <a href="#" title="CSSM Devs"><img alt="CSSM Devs" src="/assets/images/client2.png"/></a>
+    </div>
+  </div>
+</section>
+</main>
 {% endblock %}

@@ -1,101 +1,29 @@
 {% extends 'base.html.twig' %}
 
 {% block main %}
-<main id="contents" class="site-contnts">
+<main>
+<section class="band tint-blue">
+  <div class="wrap">
+    <h2 class="sr-only">Технічна підтримка</h2>
+    <div class="grid grid-2">
+      <div class="portfolioItem"><h3>Запит підтримки</h3><p>Ви можете подати запит на підтримку у VistaPanel, ми відповімо на нього протягом наступних 24-48 годин. Увійти у <u><a href="/uk/login/">VistaPanel</a></u>.</p></div>
+      <div class="portfolioItem"><h3>Електронний лист</h3><p>Ви можете нам надіслати електронний лист, але для технічної підтримки ми використовуємо лише цю електронну пошту: <u><a href="mailto:chost.ukraine@cssm.pp.ua">chost.ukraine@cssm.pp.ua</a></u>.</p></div>
+      <div class="portfolioItem"><h3>Форум спільноти</h3><p>Ви також можете приєднатися до нашого форуму спільноти, якщо хочете спілкуватися з іншими користувачами та отримувати миттєві відповіді. Приєднуйтеся до <u><a href="/forum/">форуму</a></u>.</p></div>
+      <div class="portfolioItem"><h3>База знань</h3><p>Ви можете переглянути наш підручник про те, як налаштувати та використовувати FTP, MySQL, інсталятор сценаріїв, перенаправлення та багато іншого. Відкрийте нашу <u><a href="/help/knowledgebase.php">базу знань</a></u>.</p></div>
+    </div>
+  </div>
+</section>
 
-				<div class="container support-faq-wrap">
-				<section class="questions">
-					<div class="question-item">
-						<input id="ac-1" name="faq" type="checkbox" />
-						<label for="ac-1">Скільки файлів можна завантажити?</label>
-						<article class="content">
-							<p>Ви можете завантажувати стільки файлів, скільки хочете, але врахуйте, що найбільший розмір для окремого файлу обмежений 10 МБ.</p>
-						</article>
-					</div>
-					<div class="question-item">
-						<input id="ac-2" name="faq" type="checkbox" />
-						<label for="ac-2">Що таке пропускна здатність?</label>
-						<article class="content">
-							<p>Пропускна здатність - це кількість даних, які ваш вебсайт може видавати за місяць, щомісяця лічильник пропускної здатності буде скидатися.</p>
-						</article>
-					</div>
-					<div class="question-item">
-						<input id="ac-3" name="faq" type="checkbox" />
-						<label for="ac-3">Як можна завантажувати файли?</label>
-						<article class="content">
-							<p>У вас є два способи, перший (рекомендований), ви можете завантажити програмне забезпечення для клієнтів FTP, рекомендовані безкоштовні програмні засоби для завантаження доступні на вкладці "Завантажити FTP клієнт", яке ви знайдете в розділі "Файли" на панелі VistaPanel, другий спосіб - можна використовувати браузерний "Менеджер файлів", що також можна знайти на панелі.</p>
-						</article>
-					</div>
-					<div class="question-item">
-						<input id="ac-4" name="faq" type="checkbox" />
-						<label for="ac-4">Чи можна мати базу даних PHP та MySQL?</label>
-						<article class="content">
-							<p>Так, ми дозволяємо PHP та MySQL. Також, базою даних можна керувати за допомогою phpMyAdmin.</p>
-						</article>
-					</div>
-					<div class="question-item">
-						<input id="ac-5" name="faq" type="checkbox" />
-						<label for="ac-5">Який тип вебсайтів не можна розміщувати?</label>
-						<article class="content">
-							<p>Все, що незаконно, крадені сайти, вебсайти, що містять файли, захищені авторським правом (приватні), вміст для дорослих, сценарії спаму, вебпроксі тощо. Для отримання додаткової інформації, будь ласка, прочитайте правила використання.</p>
-						</article>
-					</div>
-					<div class="question-item">
-						<input id="ac-6" name="faq" type="checkbox" />
-						<label for="ac-6">Як повідомити про проблеми з вебсайтом?</label>
-						<article class="content">
-							<p>Ми б дуже цінували це, найкращий спосіб - подати запит на підтримку у VistaPanel. Якщо ви не бажаєте цього робити, то надішліть листа за електронною адресою <u><a href="mailto:chost.ukraine@cssm.pp.ua">chost.ukraine@cssm.pp.ua</a></u>.</p>
-						</article>
-					</div>
-				</section>
-
-				</div>
-
-				<section class="row latest-blogs">
-					<div class="container">
-						<div class="row section-title text-center">
-							<h2>Технічна підтримка</h2>
-						</div>
-						<div class="row">
-							<div class="col-sm-4 latest-post">
-								<img src="/assets/images/lpost1.jpg" alt="Запит підтримки" class="img-responsive">
-								<div class="lp-inner row">
-									<ul class="lp-meta list-unstyled">
-										<li class="lp-cat">Запит підтримки</li>
-									</ul>
-									<h2 class="lp-title">Ви можете подати запит на підтримку у VistaPanel, ми відповімо на нього протягом наступних 24-48 годин. Увійти у <u><a href="/uk/login/">VistaPanel</a></u>.</h2>
-								</div>
-							</div>
-							<div class="col-sm-4 latest-post">
-								<img src="/assets/images/lpost2.jpg" alt="Електронний лист" class="img-responsive">
-								<div class="lp-inner row">
-									<ul class="lp-meta list-unstyled">
-										<li class="lp-cat">Електронний лист</li>
-									</ul>
-									<h2 class="lp-title">Ви можете нам надіслати електронний лист, але для технічної підтримки ми використовуємо лише цю електронну пошту: <u><a href="mailto:chost.ukraine@cssm.pp.ua">chost.ukraine@cssm.pp.ua</a></u>.</h2>
-								</div>
-							</div>
-							<div class="col-sm-4 latest-post">
-								<img src="/assets/images/lpost3.jpg" alt="Форум спільноти" class="img-responsive">
-								<div class="lp-inner row">
-									<ul class="lp-meta list-unstyled">
-										<li class="lp-cat">Форум спільноти</li>
-									</ul>
-									<h2 class="lp-title">Ви також можете приєднатися до нашого форуму спільноти, якщо хочете спілкуватися з іншими користувачами та отримувати миттєві відповіді. Приєднуйтеся до <u><a href="/forum/">форуму</a></u>.</h2>
-								</div>
-							</div>
-							<div class="col-sm-4 latest-post">
-								<img src="/assets/images/lpost4.jpg" alt="База знань" class="img-responsive">
-								<div class="lp-inner row">
-									<ul class="lp-meta list-unstyled">
-										<li class="lp-cat">База знань</li>
-									</ul>
-									<h2 class="lp-title">Ви можете переглянути наш підручник про те, як налаштувати та використовувати FTP, MySQL, інсталятор сценаріїв, перенаправлення та багато іншого. Відкрийте нашу <u><a href="/help/knowledgebase.php">базу знань</a></u>.</h2>
-								</div>
-							</div>
-						</div>
-					</div>
-				</section>
-
-			</main>
+<section class="band tint-cream">
+  <div class="wrap faq">
+    <h2>FAQ</h2>
+    <details><summary>Скільки файлів можна завантажити?</summary><div><p>Ви можете завантажувати стільки файлів, скільки хочете, але врахуйте, що найбільший розмір для окремого файлу обмежений 10 МБ.</p></div></details>
+    <details><summary>Що таке пропускна здатність?</summary><div><p>Пропускна здатність - це кількість даних, які ваш вебсайт може видавати за місяць, щомісяця лічильник пропускної здатності буде скидатися.</p></div></details>
+    <details><summary>Як можна завантажувати файли?</summary><div><p>У вас є два способи, перший (рекомендований), ви можете завантажити програмне забезпечення для клієнтів FTP, рекомендовані безкоштовні програмні засоби для завантаження доступні на вкладці "Завантажити FTP клієнт", яке ви знайдете в розділі "Файли" на панелі VistaPanel, другий спосіб - можна використовувати браузерний "Менеджер файлів", що також можна знайти на панелі.</p></div></details>
+    <details><summary>Чи можна мати базу даних PHP та MySQL?</summary><div><p>Так, ми дозволяємо PHP та MySQL. Також, базою даних можна керувати за допомогою phpMyAdmin.</p></div></details>
+    <details><summary>Який тип вебсайтів не можна розміщувати?</summary><div><p>Все, що незаконно, крадені сайти, вебсайти, що містять файли, захищені авторським правом (приватні), вміст для дорослих, сценарії спаму, вебпроксі тощо. Для отримання додаткової інформації, будь ласка, прочитайте правила використання.</p></div></details>
+    <details><summary>Як повідомити про проблеми з вебсайтом?</summary><div><p>Ми б дуже цінували це, найкращий спосіб - подати запит на підтримку у VistaPanel. Якщо ви не бажаєте цього робити, то надішліть листа за електронною адресою <u><a href="mailto:chost.ukraine@cssm.pp.ua">chost.ukraine@cssm.pp.ua</a></u>.</p></div></details>
+  </div>
+</section>
+</main>
 {% endblock %}

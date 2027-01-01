@@ -1,0 +1,124 @@
+/* cssm.css: спільний стиль для CSSM Group і CHOST.
+   1. змінні  2. основа  3. спільні компоненти (назви класів як у cssm-group)  4. блоки сторінок */
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu+Sans+Mono:ital,wght@0,400..700;1,400..700&display=swap");
+
+:root {
+  --ink: #000; --paper: #fff; --muted: #555; --select: #29487d;
+  --cyan: #e0f7fa; --green: #eafae3; --blue: #d0d9f5; --cream: #fff9e6; --violet: #f3e5f5; --grey: #f3f4f9;
+  --line: 2px solid var(--ink);
+  --font: "Ubuntu Sans Mono", ui-monospace, monospace;
+  --wrap: 1040px;
+  --gap: 1.5rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font: 1.1rem/1.55 var(--font); overflow-wrap: break-word; }
+::selection { background: var(--select); color: var(--paper); }
+img, iframe { max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--select); outline-offset: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+h1, h2 { text-transform: uppercase; margin-bottom: 1rem; }
+h1 { font-size: clamp(2.25rem, 7vw, 4.25rem); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+h3 { font-size: 1.3rem; margin-bottom: .5rem; }
+p { margin-bottom: 1rem; max-width: 70ch; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- спільні компоненти ---------- */
+.wrap { width: min(var(--wrap), 100% - 2rem); margin-inline: auto; }
+.band { position: relative; overflow: hidden; padding-block: clamp(3rem, 8vw, 5.5rem); }
+.band > .wrap { position: relative; z-index: 1; }
+.tint-cyan { background: var(--cyan); } .tint-green { background: var(--green); }
+.tint-blue { background: var(--blue); } .tint-cream { background: var(--cream); }
+.tint-violet { background: var(--violet); } .tint-grey { background: var(--grey); }
+
+.btn { display: inline-block; max-width: 100%; padding: .7rem 1.5rem; background: var(--ink); border: var(--line);
+  color: var(--paper); cursor: pointer; text-decoration: none; text-align: center; transition: background-color .2s, color .2s; }
+.btn:hover { background: transparent; color: var(--ink); }
+
+.cube { position: absolute; width: 100px; height: 100px; background: rgb(0 0 0 / .1); pointer-events: none; animation: float 6s ease-in-out infinite; }
+.cube-a { top: 12%; right: 8%; } .cube-b { bottom: 10%; right: 28%; animation-delay: -3s; }
+@keyframes float { 50% { transform: translateY(-20px) rotate(180deg); } }
+
+.marked { list-style: none; }
+.marked li { position: relative; padding-left: 1.75rem; margin-bottom: .6rem; }
+.marked li::before { content: "\25A0"; position: absolute; left: 0; }
+
+.grid { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.split { display: grid; gap: clamp(2rem, 6vw, 4rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
+.portfolioItem { display: flex; flex-direction: column; border: var(--line); padding: 1.25rem; background: var(--paper); }
+
+.contactForm { display: flex; flex-direction: column; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: .35rem; }
+.form-group label { font-weight: 700; }
+.form-control { width: 100%; min-width: 0; padding: .7rem .8rem; background: var(--paper); border: var(--line); border-radius: 0; }
+.contactForm .btn { align-self: flex-start; }
+.password { display: flex; }
+.password-control { flex: none; width: 3.25rem; border: var(--line); border-left: 0; background: var(--paper); cursor: pointer; }
+.password-control.view { background: var(--ink); filter: none; }
+.captcha img { border: var(--line); }
+
+.languageSwitcher { position: relative; }
+.languageSwitcher summary { list-style: none; cursor: pointer; padding: .35rem .8rem; border: 2px solid currentColor; }
+.languageSwitcher summary::-webkit-details-marker { display: none; }
+.languageSwitcher summary::after { content: " \25BC"; font-size: .7em; }
+.languageSwitcher ul { position: absolute; right: 0; top: 100%; min-width: 100%; list-style: none; background: var(--ink); color: var(--paper); border: 2px solid var(--paper); z-index: 10; }
+.languageSwitcher li a { display: block; padding: .4rem .8rem; text-decoration: none; }
+.languageSwitcher li a:hover, .languageSwitcher li a[aria-current] { background: var(--paper); color: var(--ink); }
+
+.siteHeader { background: var(--ink); color: var(--paper); }
+.siteHeader .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; padding-block: .8rem; }
+.siteHeader .logo img { display: block; height: 32px; width: auto; }
+.siteHeader nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-left: auto; }
+.siteHeader nav a { text-decoration: none; border-bottom: 2px solid transparent; }
+.siteHeader nav a:hover, .siteHeader nav a[aria-current] { border-color: var(--paper); }
+.siteHeader :focus-visible, .footerContainer :focus-visible { outline-color: var(--paper); }
+
+.footerContainer { background: var(--ink); color: var(--paper); padding-block: 3rem 2rem; }
+.footerContainer h3 { text-transform: uppercase; }
+.footerContainer ul { list-style: none; }
+.footerContainer .footerEnd { margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid var(--paper); }
+
+/* ---------- блоки сторінок ---------- */
+.pageTitle { padding-block: 2.5rem; border-bottom: var(--line); }
+.pageTitle h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); }
+.hero h1 { max-width: 14ch; }
+.hero .lead { font-size: 1.3rem; max-width: 46ch; }
+.address { margin-top: 2rem; max-width: 760px; }
+.address-row { display: flex; flex-wrap: wrap; border: var(--line); background: var(--paper); }
+.address-row input[type="text"] { flex: 1 1 14rem; min-width: 0; border: 0; padding: 1rem; font-size: clamp(1.25rem, 4vw, 1.8rem); background: transparent; }
+.address-row .btn { flex: 0 0 auto; border-width: 0; }
+.address-row .btn:hover { background: var(--cream); }
+.address .prices { margin-top: .75rem; }
+.address .prices strong { margin-right: 1rem; }
+
+.price { display: block; font-size: 2rem; font-weight: 700; margin: auto 0 1rem; padding-top: 1rem; }
+.price sup, .price sub { font-size: 1rem; font-weight: 400; vertical-align: baseline; }
+.faq details { border: var(--line); background: var(--paper); margin-bottom: -2px; }
+.faq summary { cursor: pointer; padding: 1rem; font-weight: 700; }
+.faq details[open] summary { background: var(--ink); color: var(--paper); }
+.faq details > div { padding: 1rem 1rem 0; }
+.reasons { list-style: none; }
+.reasons li { border-top: var(--line); padding-block: 1.25rem .25rem; }
+.quotes blockquote { border-left: 4px solid var(--ink); padding-left: 1rem; }
+.clients { display: flex; flex-wrap: wrap; gap: var(--gap); align-items: center; }
+.info { list-style: none; }
+.info li { border-top: var(--line); padding-block: 1rem; }
+.terms iframe { display: block; width: 100%; min-height: 80vh; border: var(--line); background: var(--paper); }
+
+@media (max-width: 700px) {
+  .siteHeader nav { order: 3; width: 100%; margin: 0; }
+  .languageSwitcher { margin-left: auto; }
+  .address-row .btn { flex: 1 0 100%; }
+  .cube { width: 60px; height: 60px; opacity: .6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cube { animation: none; }
+}

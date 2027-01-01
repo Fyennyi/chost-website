@@ -1,64 +1,49 @@
 {% extends 'base.html.twig' %}
 
 {% block main %}
-<main id="contents" class="site-contnts">
-
-				<section class="row contact-form-section">
-					<div class="container">
-						<div class="row">
-							<div class="col-sm-6 contact-form-box contact-box">
-								<h2 class="cb-title">Увійти у панель управління <strong>VistaPanel</strong></h2>
-								<p>Увійдіть у свою панель управління VistaPanel, щоб дізнатися більше про акаунт та налаштувати його.</p>
-								<form id="contactForm" method="post" action="http://cpanel.{{ control_panel_url }}/login.php" name="login" class="contact-form">
-									<div class="form-group">
-										<label for="mod_login_username">Ім'я користувача</label>
-										<input class="form-control" type="text" name="uname" value="aooss_" id="mod_login_username" placeholder="ім'я користувача">
-									</div>
-									<div class="form-group">
-										<label for="password-input">Пароль</label>
-										<div class="password"><input class="form-control" type="password" name="passwd" id="password-input" placeholder="пароль"><a href="#" class="password-control" onclick="return show_hide_password(this);"></a></div>
-									</div>
-									<div class="form-group">
-										<label for="mod_cpanel_language">Мова панелі керування</label>
-										<select class="form-control" name="language" id="mod_cpanel_language" rows=10 size=1>
-											<option selected="selected" value="Ukrainian">Автоматично: Українська</option>
-											<option value="Belarusian">Беларуская</option>
-											<option value="English">English</option>
-											<option value="Polish">Polskie</option>
-											<option value="Russian">Русский</option>
-											<option value="Ukrainian">Українська</option>
-										</select>
-									</div>
-									<script>
+<main>
+<section class="band tint-cyan">
+  <div class="wrap split">
+    <div class="portfolioItem">
+      <h2>Увійти у панель управління VistaPanel</h2>
+      <p>Увійдіть у свою панель управління VistaPanel, щоб дізнатися більше про акаунт та налаштувати його.</p>
+      <form action="http://cpanel.{{ control_panel_url }}/login.php" class="contactForm" id="contactForm" method="post" name="login">
+<div class="form-group">
+<label for="mod_login_username">Ім'я користувача</label>
+<input class="form-control" id="mod_login_username" name="uname" placeholder="ім'я користувача" type="text" value="aooss_"/>
+</div>
+<div class="form-group">
+<label for="password-input">Пароль</label>
+<div class="password"><input class="form-control" id="password-input" name="passwd" placeholder="пароль" type="password"/><button aria-label="Пароль" class="password-control" onclick="show_hide_password(this)" type="button">👁</button></div>
+</div>
+<div class="form-group">
+<label for="mod_cpanel_language">Мова панелі керування</label>
+<select class="form-control" id="mod_cpanel_language" name="language" rows="10" size="1">
+<option selected="selected" value="Ukrainian">Автоматично: Українська</option>
+<option value="Belarusian">Беларуская</option>
+<option value="English">English</option>
+<option value="Polish">Polskie</option>
+<option value="Russian">Русский</option>
+<option value="Ukrainian">Українська</option>
+</select>
+</div>
+<script>
   function onSubmit(token) {
     document.getElementById("contactForm").submit();
   }
 									</script>
-									<input class="btn btn-primary g-recaptcha" type="submit" name="Submit" value="УВІЙТИ" target="_blank" data-sitekey="6Led0BcaAAAAAGu4JGiMKqY13IkcsotbvYvTHT5H" data-callback='onSubmit' data-action='submit'>
-								</form>
-							</div>
-							<div class="col-sm-6 contact-info-box contact-box">
-								<div class="row contact-ibox">
-									<h2 class="cb-title">Корисне <strong>інфо</strong></h2>
-									<ul class="media-list contact-infolist">
-										<li class="media">
-											<div class="media-body">Не можете ввійти?</div>
-											<div class="media-body">Можливо ви забули пароль? <u><a href="https://panel.byethost.com/lostpassword.php">Скинути пароль</a></u>.</div>
-										</li>
-										<li class="media">
-											<div class="media-body">Не працює форма входу?</div>
-											<div class="media-body">Якщо ви не можете ввійти у аккаунт через форму на цій сторінці, то спробуйте <u><a href="http://cpanel.{{ control_panel_url }}/">ввійти тут</a></u>.</div>
-										</li>
-										<li class="media">
-											<div class="media-body">Не маєте акаунта?</div>
-											<div class="media-body"><u><a href="/uk/signup/">Створити акаунт тут</a></u>.</div>
-										</li>
-									</ul>
-								</div>
-							</div>
-						</div>
-					</div>
-				</section>
-
-			</main>
+<input class="btn g-recaptcha" data-action="submit" data-callback="onSubmit" data-sitekey="6Led0BcaAAAAAGu4JGiMKqY13IkcsotbvYvTHT5H" name="Submit" target="_blank" type="submit" value="УВІЙТИ"/>
+</form>
+    </div>
+    <div>
+      <h2>Корисне інфо</h2>
+      <ul class="info">
+        <li><h3>Не можете ввійти?</h3><p>Можливо ви забули пароль? <u><a href="https://panel.byethost.com/lostpassword.php">Скинути пароль</a></u>.</p></li>
+        <li><h3>Не працює форма входу?</h3><p>Якщо ви не можете ввійти у аккаунт через форму на цій сторінці, то спробуйте <u><a href="http://cpanel.{{ control_panel_url }}/">ввійти тут</a></u>.</p></li>
+        <li><h3>Не маєте акаунта?</h3><p><u><a href="/uk/signup/">Створити акаунт тут</a></u>.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
 {% endblock %}
