@@ -13,8 +13,8 @@ FROM php:8.4-fpm-alpine AS php
 
 WORKDIR /srv/app
 COPY --from=build --chown=www-data:www-data /srv/app /srv/app
-RUN apk add --no-cache sqlite-libs \
-	&& apk add --no-cache --virtual .build-deps sqlite-dev \
+RUN apk add --no-cache sqlite-libs libxml2 \
+	&& apk add --no-cache --virtual .build-deps sqlite-dev libxml2-dev \
 	&& docker-php-ext-install pdo_sqlite simplexml \
 	&& apk del .build-deps \
 	&& mkdir -p var/cache var/log var/data \
