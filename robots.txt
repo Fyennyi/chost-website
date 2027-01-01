@@ -1,0 +1,5 @@
+﻿User-agent: Googlebot
+Disallow: 
+Host: www.chost.ga
+Sitemap: http://chost.ga/sitemapchost.xml
+Sitemap: http://chost.ga/sitemap.xml
