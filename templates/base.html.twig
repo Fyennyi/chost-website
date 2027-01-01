@@ -45,7 +45,7 @@
 				<nav class="navbar navbar-default navbar-fixed-top fluid-navbar navbar-style1" aria-label="{{ 'nav.toggle'|trans }}">
 					<div class="container-fluid">
 						<div class="navbar-header">
-							<a href="{{ path('site_home', {'_locale': app.request.locale}) }}" class="navbar-brand" aria-label="CHOST"><span class="chost-brand-mark" aria-hidden="true">C</span><span class="chost-brand-name">CHOST</span></a>
+							<a href="{{ path('site_home', {'_locale': app.request.locale}) }}" class="navbar-brand" aria-label="CHOST"><img src="/assets/icons/logo-white.png" alt="CHOST" class="logo-img"></a>
 							<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#main-nav" aria-expanded="false">
 								<span class="sr-only">{{ 'nav.toggle'|trans }}</span>
 								<span class="icon-bar"></span>
@@ -86,7 +86,7 @@
 						<div class="row">
 							<div class="media">
 								<div class="col-sm-3 media-left">
-									<a href="{{ path('site_home', {'_locale': app.request.locale}) }}" class="media-object" aria-label="{{ 'footer.logo_alt'|trans }}"><span class="chost-brand-mark" aria-hidden="true">C</span><span class="chost-footer-brand">CHOST</span><span>&copy; 2020 - {{ 'now'|date('Y') }}</span></a>
+									<a href="{{ path('site_home', {'_locale': app.request.locale}) }}" class="media-object" aria-label="{{ 'footer.logo_alt'|trans }}"><img src="/assets/icons/logo-white.png" class="logo-img" alt="{{ 'footer.logo_alt'|trans }}"><span>&copy; 2020 - {{ 'now'|date('Y') }}</span></a>
 								</div>
 								<div class="col-sm-9 media-body">
 									<p>{{ 'footer.company'|trans }}</p>

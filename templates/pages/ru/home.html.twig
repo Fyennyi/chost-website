@@ -8,9 +8,9 @@
 						<div class="container">
 							<div class="row">
 								<div class="col-sm-11 col-md-8 col-lg-7">
-									<h2 class="slide-title">Какая <strong>услуга хостинга</strong> является <strong>самой желанной</strong> в вашем списке пожеланий?</h2>
-									<p>Мы представили Вам список наиболее подходящих инструментов, точно есть в вашем списке пожеланий.</p>
-									<a href="#" class="btn btn-primary">ЗАГЛЯНУТЬ</a>
+									<h2 class="slide-title">Бесплатный хостинг</h2>
+									<p>Начните с PHP, MySQL и панели управления VistaPanel.</p>
+									<a href="{{ path('site_page', {'_locale': 'ru', 'page': 'signup'}) }}" class="btn btn-primary">Создать аккаунт</a>
 								</div>
 							</div>
 						</div>
@@ -40,14 +40,13 @@
 					<div class="container">
 						<div class="row">
 							<div class="col-md-3">
-								<h2 class="form-title">Найдите домен <strong>своей мечты</strong></h2>
-								<p>Найти домен своей мечты уже сейчас</p>
+								<h2 class="form-title">Выберите домен <strong>для сайта</strong></h2>
+								<p>Проверьте, доступно ли доменное имя.</p>
 							</div>
 							<div class="col-md-9">
 								<div class="input-group">
 									<input type="hidden" name="token" value="95865d5db41adbae256bfa7631a03a22a2c889cf">
-									<input class="form-control" type="text" name="domain" value="" size="40">
-									<br />
+									<input class="form-control" type="text" name="domain" value="" size="40" placeholder="example.com" aria-label="Доменное имя" required>
 									<input type="hidden" name="direct" value="true">
 									<span class="input-group-addon"><input type="submit" id="Submit" value="ИСКАТЬ" class="btn btn-primary"></span>
 								</div>

@@ -8,9 +8,9 @@
 						<div class="container">
 							<div class="row">
 								<div class="col-sm-11 col-md-8 col-lg-7">
-									<h2 class="slide-title">Яка <strong>послуга хостингу</strong> є <strong>найбажанішою</strong> у вашому списку побажань?</h2>
-									<p>Ми представили Вам список найбільш відповідних інструментів, що точно є у вашому списку побажань.</p>
-									<a href="#" class="btn btn-primary">ЗАГЛЯНУТИ</a>
+									<h2 class="slide-title">Безкоштовний хостинг</h2>
+									<p>Запустіть сайт із PHP, MySQL і панеллю VistaPanel.</p>
+									<a href="{{ path('site_page', {'_locale': 'uk', 'page': 'signup'}) }}" class="btn btn-primary">Створити акаунт</a>
 								</div>
 							</div>
 						</div>
@@ -40,14 +40,13 @@
 					<div class="container">
 						<div class="row">
 							<div class="col-md-3">
-								<h2 class="form-title">Знайдіть домен <strong>своєї мрії</strong></h2>
-								<p>Знайти домен своєї мрії вже зараз</p>
+								<h2 class="form-title">Підберіть домен <strong>для сайту</strong></h2>
+								<p>Перевірте доступність доменного імені.</p>
 							</div>
 							<div class="col-md-9">
 								<div class="input-group">
 									<input type="hidden" name="token" value="95865d5db41adbae256bfa7631a03a22a2c889cf">
-									<input class="form-control" type="text" name="domain" value="" size="40">
-									<br />
+									<input class="form-control" type="text" name="domain" value="" size="40" placeholder="example.com" aria-label="Доменне ім’я" required>
 									<input type="hidden" name="direct" value="true">
 									<span class="input-group-addon"><input type="submit" id="Submit" value="ШУКАТИ" class="btn btn-primary"></span>
 								</div>
