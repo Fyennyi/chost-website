@@ -1,0 +1,100 @@
+{% extends 'base.html.twig' %}
+
+{% block main %}
+<main id="contents" class="site-contnts">
+
+				<section class="row contact-form-section">
+					<div class="container">
+						<div class="row">
+							<div class="col-sm-6 contact-form-box contact-box">
+								<h2 class="cb-title">Зареєструватися на <strong>хостингу</strong></h2>
+								<p>Зареєструйте акаунт CHOST, щоб отримати безкоштовний сайт.</p>
+								<form id="contactForm" method="post" action="https://ifastnet.com/register.php" name="signup" class="contact-form">
+									<div class="form-group">
+										<label for="mod_signup_username">Ім'я користувача</label>
+										<input class="form-control" type="text" name="username" id="mod_signup_username" placeholder="ім'я користувача" size=30 maxlength=16 onkeyup="return ismaxlength(this)">
+									</div>
+									<div class="form-group">
+										<label for="password-input">Пароль</label>
+										<div class="password"><input class="form-control" type="password" name="password" id="password-input" placeholder="пароль" size=30 maxlength=24 onkeyup="return ismaxlength(this)"><a href="#" class="password-control" onclick="return show_hide_password(this);"></a></div>
+									</div>
+									<div class="form-group">
+										<label for="mod_signup_email">Електронна адреса</label>
+										<input class="form-control" type="email" name="email" id="mod_signup_email" placeholder="електронна адреса" size=30>
+									</div>
+									<div class="form-group">
+										<label for="mod_login_plan_name">Тарифний план</label>
+										<select name="plan_name" id="mod_login_plan_name" rows=10 size=1 class="form-control">
+											<option value="Eco Chost">Еко-хостинг Chost</option>
+											<option value="Unlimited Chost">Безліміт Chost</option>
+										</select>
+									</div>
+									<div class="form-group">
+										<label for="mod_login_website_category">Категорія сайту</label>
+										<select class="form-control" name="website_category" id="mod_login_website_category" rows=10 size=1>
+											<option>Персональний</option>
+											<option>Бізнес</option>
+											<option>Хобі</option>
+											<option>Медіа</option>
+											<option>Форум</option>
+											<option>Для дорослих</option>
+											<option>Знайомства</option>
+											<option>Ігри</option>
+											<option>Програмне забезпечення</option>
+											<option>Тестовий</option>
+										</select>
+									</div>
+									<div class="form-group">
+										<label for="mod_login_website_language">Мова сайту</label>
+										<select class="form-control" name="website_language" id="mod_login_website_language" rows=10 size=1>
+											<option>Українська</option>
+											<option>Російська</option>
+											<option>Англійська</option>
+											<option>Багатомовний</option>
+											<option>Інша</option>
+										</select>
+									</div>
+									<div class="form-group">
+										<label for="mod_signup_seckey">Захисний код</label>
+										<input type="hidden" name="id" value="{{ registration_id }}">
+										<div class="captcha"><img width=200px; height=90px; src="https://ifastnet.com/image.php?id={{ registration_id }}" alt="Зображення із захисним кодом"></div>
+									</div>
+									<div class="form-group">
+										<label for="mod_signup_seckey_number">Введіть захисний код</label>
+										<input class="form-control" type=text name=number id="mod_signup_seckey_number" placeholder="захисний код" size=30 autocomplete="off">
+									</div>
+									<div class="form-group">
+										<p>Натискаючи кнопку «Зареєструватися», Ви погоджуєтесь із нашої <a href="https://cssm-group.orgfree.com/licenses/CPLFS_CHOST/" target="_blank">Політикою конфіденційності</a> і <a href="https://byet.host/terms-of-service/" target="_blank">Угодою про використання</a></p>
+									</div>
+									<input class="btn btn-primary" type="submit" name="submit" value="ЗАРЕЄСТРУВАТИСЯ" target="_blank">
+								</form>
+							</div>
+							<div class="col-sm-6 contact-info-box contact-box">
+								<div class="row contact-ibox">
+									<h2 class="cb-title">Корисне <strong>інфо</strong></h2>
+									<ul class="media-list contact-infolist">
+										<li class="media">
+											<div class="media-body"><p>У вас є акаунт?</p></div>
+											<div class="media-body">Якщо у вас є акаунт, то ввійдіть у нього <u><a href="/uk/login/">тут</a></u>.</div>
+										</li>
+										<li class="media">
+											<div class="media-body"><p>Для використання власного домену.</p></div>
+											<div class="media-body">Якщо ви хочете використовувати своє власне доменне ім’я від третіх осіб (безкоштовне або куплене за гроші), будь ласка, не забудьте замінити сервери доменних імен на наші:<br /><b>ns1.{{ control_panel_url }}</b><br /><b>ns2.{{ control_panel_url }}</b></div>
+										</li>
+										<li class="media">
+											<div class="media-body"><p>Не можете знайти підтвердження електронної пошти?</p></div>
+											<div class="media-body">Якщо ви не можете знайти підтвердження електронної пошти, то перевірте папку "Спам" (інші сервіси пошти підписують по-іншому) в електронній пошті.</div>
+										</li>
+										<li class="media">
+											<div class="media-body"><p>Зверніть увагу!</p></div>
+											<div class="media-body">Наступні кроки "підтвердження" електронної пошти будуть виключно англійською мовою.</div>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+
+			</main>
+{% endblock %}

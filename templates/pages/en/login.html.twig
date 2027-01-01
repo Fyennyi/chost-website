@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block main %}
+<main id="contents" class="site-contnts">
+
+				<section class="row contact-form-section">
+					<div class="container">
+						<div class="row">
+							<div class="col-sm-6 contact-form-box contact-box">
+								<h2 class="cb-title">Log in to the <strong>VistaPanel</strong> control panel</h2>
+								<p>Log in to your VistaPanel control panel to learn more about and set up your account.</p>
+								<form id="contactForm" method="post" action="https://cpanel.{{ control_panel_url }}/login.php" name="login" class="contact-form">
+									<div class="form-group">
+										<label for="mod_login_username">Username</label>
+										<input type="text" name="uname" id="mod_login_username" value="aooss_" placeholder=" " class="form-control">
+									</div>
+									<div class="form-group">
+										<label for="password-input">Password</label>
+										<div class="password"><input type="password" name="passwd" id="password-input" placeholder=" " class="form-control"><a href="#" class="password-control" onclick="return show_hide_password(this);"></a></div>
+										</div>
+										<div class="form-group">
+											<label for="mod_cpanel_language">Control panel language</label>
+											<select name="language" id="mod_cpanel_language" rows="10" size="1" class="form-control">
+												<option selected="selected" value="English">Automatic: English</option>
+												<option value="Belarusian">Беларуская</option>
+												<option value="English">English</option>
+												<option value="Polish">Polskie</option>
+												<option value="Russian">Русский</option>
+												<option value="Ukrainian">Українська</option>
+											</select>
+										</div>
+										<script>
+    function onSubmit(token) {
+        document.getElementById("contactForm").submit();
+    }
+										</script>
+									<input type="submit" name="Submit" target="_blank" value="LOGIN" class="btn btn-primary g-recaptcha" data-sitekey="6Led0BcaAAAAAGu4JGiMKqY13IkcsotbvYvTHT5H" data-callback='onSubmit' data-action='submit'>
+								</form>
+							</div>
+							<div class="col-sm-6 contact-info-box contact-box">
+								<div class="row contact-ibox">
+									<h2 class="cb-title">Useful <strong>info</strong></h2>
+									<ul class="media-list contact-infolist">
+										<li class="media">
+											<div class="media-body">Can't log in?</div>
+											<div class="media-body">Maybe you forgot your password? <u><a href="https://panel.byethost.com/lostpassword.php">Reset password</a></u>.</div>
+										</li>
+										<li class="media">
+											<div class="media-body">Is the login form not working?</div>
+											<div class="media-body">If you can't log in to your account via the form on this page, try it <u><a href="http://cpanel.{{ control_panel_url }}/">log in here</a></u>.</div>
+										</li>
+										<li class="media">
+											<div class="media-body">Don't have an account?</div>
+											<div class="media-body"><u><a href="/en/signup/">Create an account here</a></u>.</div>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+
+			</main>
+{% endblock %}

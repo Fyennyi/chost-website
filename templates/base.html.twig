@@ -1,23 +1,188 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="{{ app.request.locale }}">
+	<head>
+		<meta charset="UTF-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="{{ ('meta.' ~ page ~ '.description')|trans }}">
+		<meta property="og:title" content="{{ ('meta.' ~ page ~ '.og_title')|trans }}">
+		<meta property="og:type" content="website">
+		<meta property="og:description" content="{{ ('meta.' ~ page ~ '.description')|trans }}">
+		<meta property="og:image" content="/images/socialbanner.png">
+		<meta name="msapplication-TileColor" content="#36424D">
+		<meta name="theme-color" content="#36424D">
 
-        {% block javascripts %}
-        {% endblock %}
+		<title>{{ ('meta.' ~ page ~ '.title')|trans }}</title>
 
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+		<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+		<link rel="apple-touch-icon" sizes="60x60" href="/assets/favicon/apple-touch-icon.png">
+		<link rel="icon" type="image/png" href="/assets/favicon/favicon-32x32.png" sizes="32x32">
+		<link rel="icon" type="image/png" href="/assets/favicon/favicon-16x16.png" sizes="16x16">
+		<link rel="manifest" href="/assets/favicon/manifest.json">
+		<link rel="mask-icon" href="/assets/favicon/safari-pinned-tab.svg" color="#5bbad5">
+
+		<link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+		<link rel="stylesheet" href="/vendors/fontawesome/css/font-awesome.min.css">
+		<link rel="stylesheet" href="/vendors/owl/owl.carousel.css">
+		<link rel="stylesheet" href="/vendors/magnific/magnific-popup.css">
+		<link rel="stylesheet" href="/assets/css/styles.css">
+
+		{% if page == 'home' and app.request.locale in ['en', 'ru'] %}
+			<script data-ad-client="ca-pub-6996692014818302" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+		{% endif %}
+		{% if page == 'home' and app.request.locale == 'en' %}
+			<meta name="yandex-verification" content="e03104916e1de2a9">
+		{% endif %}
+	</head>
+	<body>
+		<div id="page" class="site row">
+			{% if page != 'home' and page != 'terms' %}
+				<h1 class="sr-only">{{ ('nav.' ~ page)|trans }}</h1>
+			{% endif %}
+
+			<header id="header" class="site-header">
+				<nav class="navbar navbar-defatult navbar-fixed-top fluid-navbar navbar-style1">
+					<div class="container-fluid">
+						<div class="navbar-header">
+							<a href="{{ path('site_home', {'_locale': app.request.locale}) }}" class="navbar-brand"><img src="/assets/icons/logo-white.png" alt="CHOST" class="logo-img"></a>
+							<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#main-nav" aria-expanded="false">
+								<span class="sr-only">{{ 'nav.toggle'|trans }}</span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+							</button>
+						</div>
+						<div class="collapse navbar-collapse" id="main-nav">
+							<ul class="navbar-nav nav navbar-right">
+								<li class="{{ page == 'home' ? 'active' : '' }}"><a href="{{ path('site_home', {'_locale': app.request.locale}) }}">{{ 'nav.home'|trans }}</a></li>
+								<li class="{{ page == 'support' ? 'active' : '' }}"><a href="{{ path('site_page', {'_locale': app.request.locale, 'page': 'support'}) }}">{{ 'nav.support'|trans }}</a></li>
+								<li class="{{ page == 'whyus' ? 'active' : '' }}"><a href="{{ path('site_page', {'_locale': app.request.locale, 'page': 'whyus'}) }}">{{ 'nav.whyus'|trans }}</a></li>
+								<li class="{{ page == 'signup' ? 'active' : '' }}"><a href="{{ path('site_page', {'_locale': app.request.locale, 'page': 'signup'}) }}">{{ 'nav.signup'|trans }}</a></li>
+								<li class="{{ page == 'login' ? 'active' : '' }}"><a href="{{ path('site_page', {'_locale': app.request.locale, 'page': 'login'}) }}">{{ 'nav.login'|trans }}</a></li>
+							</ul>
+						</div>
+					</div>
+				</nav>
+
+				{% if page != 'home' %}
+					<section class="row page-cover" data-slide="/assets/images/slide1.jpg">
+						<div class="container">
+							<h2 class="this-title">{{ ('cover.' ~ page)|trans }}</h2>
+							<ol class="breadcrumb">
+								<li><a href="{{ path('site_home', {'_locale': app.request.locale}) }}">{{ 'breadcrumb.home'|trans }}</a></li>
+								<li class="active">{{ ('nav.' ~ page)|trans }}</li>
+							</ol>
+						</div>
+					</section>
+				{% endif %}
+			</header>
+
+			{% block main %}{% endblock %}
+
+			<footer id="footer" class="site-footer">
+				<section class="row site-footer-top">
+					<div class="container">
+						<div class="row">
+							<div class="media">
+								<div class="col-sm-3 media-left">
+									<a href="{{ path('site_home', {'_locale': app.request.locale}) }}" class="media-object"><img src="/assets/icons/logo-color.png" class="logo-img" alt="{{ 'footer.logo_alt'|trans }}">&copy; 2020 - {{ 'now'|date('Y') }}</a>
+								</div>
+								<div class="col-sm-9 media-body">
+									<p>{{ 'footer.company'|trans }} <a href="https://bootstrapmart.com/">BootstrapMart</a></p>
+									<p><a href="https://cssm-group.orgfree.com/licenses/CPLFS_CHOST/">{{ 'footer.privacy'|trans }}</a> {{ 'footer.and'|trans }} <a href="https://cssm-group.orgfree.com/licenses/CPLFS_CHOST/">{{ 'footer.rules'|trans }}</a></p>
+									<p>{{ 'footer.supported_by'|trans }} <a href="https://www.ifastnet.com/">iFastNet</a></p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+				<section class="row site-footer-bottom">
+					<div class="container">
+						<div class="row">
+							<div class="col-sm-4 widget-footer">
+								<h4 class="widget-title">{{ 'footer.quick_links'|trans }}</h4>
+								<div class="row widget-content">
+									<ul class="menu">
+										<li><a href="{{ path('site_home', {'_locale': app.request.locale}) }}">{{ 'nav.home'|trans }}</a></li>
+										<li><a href="https://chost.pp.ua/contact.html">{{ 'footer.contact'|trans }}</a></li>
+										<li><a href="{{ path('site_page', {'_locale': app.request.locale, 'page': 'support'}) }}">{{ 'nav.support'|trans }}</a></li>
+										<li><a href="https://chost.pp.ua/help/knowledgebase.php">{{ 'footer.knowledge_base'|trans }}</a></li>
+										<li><a href="{{ path('site_page', {'_locale': app.request.locale, 'page': 'whyus'}) }}">{{ 'nav.whyus'|trans }}</a></li>
+										<li><a href="{{ path('site_page', {'_locale': app.request.locale, 'page': 'signup'}) }}">{{ 'nav.signup'|trans }}</a></li>
+										<li><a href="{{ path('site_page', {'_locale': app.request.locale, 'page': 'login'}) }}">{{ 'nav.login'|trans }}</a></li>
+										<li><a href="{{ path('site_terms') }}">{{ 'nav.terms'|trans }}</a></li>
+										<li><a href="https://ifastnet.com/portal/sharedhosting.php">{{ 'footer.shared_hosting'|trans }}</a></li>
+										<li><a href="https://ifastnet.com/portal/vpshosting.php">{{ 'footer.vps_hosting'|trans }}</a></li>
+										<li><a href="https://ifastnet.com/portal/dedicatedserver.php">{{ 'footer.dedicated_servers'|trans }}</a></li>
+									</ul>
+								</div>
+							</div>
+							<div class="col-sm-3 widget-footer">
+								<h4 class="widget-title">{{ 'footer.stay_in_touch'|trans }}</h4>
+								<div class="row widget-content">
+									<p>{{ 'footer.social_text'|trans }}</p>
+									<ul class="list-unstyled fsocial">
+										<li><a href="https://www.facebook.com/chostukraine/" aria-label="Facebook"><i class="fa fa-facebook"></i></a></li>
+										<li><a href="https://www.instagram.com/chost.ukraine" aria-label="Instagram"><i class="fa fa-instagram"></i></a></li>
+										<li><a href="https://www.twitter.com/chost_ukraine/" aria-label="Twitter"><i class="fa fa-twitter"></i></a></li>
+										<li><a href="https://www.vk.com/chostukraine/" aria-label="VK"><i class="fa fa-vk"></i></a></li>
+									</ul>
+								</div>
+							</div>
+							<div class="col-sm-3 widget-footer">
+								<h4 class="widget-title">{{ 'footer.site_language'|trans }}</h4>
+								<div class="row widget-content">
+									<p>{{ 'footer.select_language'|trans }}</p>
+									<ul class="list-unstyled fsocial">
+										<li>
+											<select class="form-control" aria-label="{{ 'footer.site_language'|trans|e('html_attr') }}" onchange="window.location.href = this.value">
+												{% for locale, label in {'uk': 'language.uk'|trans, 'ru': 'language.ru'|trans, 'en': 'language.en'|trans} %}
+													{% if page == 'terms' %}
+														{% set locale_url = path('site_terms') %}
+													{% elseif page == 'home' %}
+														{% set locale_url = path('site_home', {'_locale': locale}) %}
+													{% else %}
+														{% set locale_url = path('site_page', {'_locale': locale, 'page': page}) %}
+													{% endif %}
+													<option value="{{ locale_url }}" {{ app.request.locale == locale ? 'selected' : '' }}>{{ label }}</option>
+												{% endfor %}
+											</select>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+			</footer>
+		</div>
+
+		<script type="text/javascript" id="cookieinfo" src="/assets/js/cookiealert.min.js"
+			data-bg="#645862" data-fg="#FFFFFF" data-link="#F1D600" data-cookie="CookieInfoScript" data-text-align="left"
+			data-close-text="{{ 'cookie.close'|trans|e('html_attr') }}" data-message="{{ 'cookie.message'|trans|e('html_attr') }}"
+			data-linkmsg="{{ 'cookie.link'|trans|e('html_attr') }}" data-moreinfo="{{ 'cookie.more_info'|trans|e('html_attr') }}"></script>
+		<script src="/vendors/jquery-2.2.0.min.js"></script>
+		<script src="/bootstrap/js/bootstrap.min.js"></script>
+		<script src="/vendors/owl/owl.carousel.min.js"></script>
+		<script src="/vendors/mcustomscrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+		<script src="/vendors/magnific/jquery.magnific-popup.min.js"></script>
+		<script src="/vendors/isotope.pkgd.min.js"></script>
+		<script src="/vendors/imagesloaded.pkgd.min.js"></script>
+		<script src="/vendors/form-validator/jquery.form.js"></script>
+		<script src="/vendors/form-validator/jquery.validate.min.js"></script>
+		{% if page in ['login', 'signup'] %}<script src="/assets/js/passwordview.js"></script>{% endif %}
+		{% if page == 'login' %}<script src="https://www.google.com/recaptcha/api.js?hl={{ app.request.locale|e('html_attr') }}"></script>{% endif %}
+		<script src="/assets/js/hostpro.js"></script>
+		<script type="text/javascript">
+			var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+			(function(){
+				var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+				s1.async=true;
+				s1.src='https://embed.tawk.to/5fea35b8df060f156a9147c9/1eqle4m1j';
+				s1.charset='UTF-8';
+				s1.setAttribute('crossorigin','*');
+				s0.parentNode.insertBefore(s1,s0);
+			})();
+		</script>
+	</body>
 </html>

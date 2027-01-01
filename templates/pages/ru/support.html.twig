@@ -1,0 +1,98 @@
+{% extends 'base.html.twig' %}
+
+{% block main %}
+<main id="contents" class="site-contnts">
+
+				<section class="questions">
+					<div class="question-item">
+						<input id="ac-1" name="faq" type="checkbox">
+						<label for="ac-1">Сколько файлов можно загрузить?</label>
+						<article class="content">
+							<p>Вы можете загружать столько файлов, сколько хотите, но учтите, что максимальный размер для отдельного файла ограничен 10 Мб.</p>
+						</article>
+					</div>
+					<div class="question-item">
+						<input id="ac-2" name="faq" type="checkbox">
+						<label for="ac-2">Что такое пропускная способность?</label>
+						<article class="content">
+							<p>Пропускная способность - это количество данных, которые ваш веб-сайт может выдавать за месяц, ежемесячно счетчик пропускной способности будет сбрасываться.</p>
+						</article>
+					</div>
+					<div class="question-item">
+						<input id="ac-3" name="faq" type="checkbox">
+						<label for="ac-3">Как можно загружать файлы?</label>
+						<article class="content">
+							<p>У вас есть два способа, первый (рекомендуемый), вы можете скачать программное обеспечение для клиентов FTP, рекомендованные бесплатные ПО для загрузки доступны на вкладке "Скачать FTP клиент", которую вы найдете в разделе "Файлы" на панели VistaPanel, второй способ - можно использовать браузерный "Менеджер файлов", что можно найти также на панели.</p>
+						</article>
+					</div>
+					<div class="question-item">
+						<input id="ac-4" name="faq" type="checkbox">
+						<label for="ac-4">Можно ли иметь базу данных PHP и MySQL?</label>
+						<article class="content">
+							<p>Да, мы предоставляем вам PHP и MySQL. Также, ими можно управлять с помощью PhpMyAdmin, прямо из панели управления.</p>
+						</article>
+					</div>
+					<div class="question-item">
+						<input id="ac-5" name="faq" type="checkbox">
+						<label for="ac-5">Какие веб-сайты  нельзя размещать?</label>
+						<article class="content">
+							<p>Все, что незаконно, украденные веб-сайты, сайты, содержащие файлы, защищенные авторским правом (частные), содержание для взрослых, сценарии спама, веб-прокси тому подобное. Для получения дополнительной информации, пожалуйста, прочитайте правила использования.</p>
+						</article>
+					</div>
+					<div class="question-item">
+						<input id="ac-6" name="faq" type="checkbox">
+						<label for="ac-6">Как сообщить о проблемах с веб-сайтом?</label>
+						<article class="content">
+							<p>Мы бы очень ценили это, лучший способ - открыть новый запрос от VistaPanel, если не хотите, то вы можете нам отправить письмо по адресу <u><a href="mailto:chost.ukraine@cssm.pp.ua">chost.ukraine@cssm.pp.ua</a></u>.</p>
+						</article>
+					</div>
+				</section>
+
+				<section class="row latest-blogs">
+					<div class="container">
+						<div class="row section-title text-center">
+							<h2>Техническая поддержка</h2>
+						</div>
+						<div class="row">
+							<div class="col-sm-4 latest-post">
+								<img src="/assets/images/lpost6.jpg" alt="Запрос поддержки" class="img-responsive">
+								<div class="lp-inner row">
+									<ul class="lp-meta list-unstyled">
+										<li class="lp-cat">Запрос поддержки</li>
+									</ul>
+									<h2 class="lp-title">Вы можете подать запрос на поддержку в VistaPanel, мы ответим на него в течение следующих 24-48 часов. Войти в <u><a href="/ru/login/">VistaPanel</a></u>.</h2>
+								</div>
+							</div>
+							<div class="col-sm-4 latest-post">
+								<img src="/assets/images/lpost2.jpg" alt="Электронное письмо" class="img-responsive">
+								<div class="lp-inner row">
+									<ul class="lp-meta list-unstyled">
+										<li class="lp-cat">Электронное письмо</li>
+									</ul>
+									<h2 class="lp-title">Вы можете нам отправить сообщение, но для технической поддержки мы используем только эту электронную почту: <u><a href="mailto:chost.ukraine@cssm.pp.ua">chost.ukraine@cssm.pp.ua</a></u>.</h2>
+								</div>
+							</div>
+							<div class="col-sm-4 latest-post">
+								<img src="/assets/images/lpost3.jpg" alt="Форум сообщества" class="img-responsive">
+								<div class="lp-inner row">
+									<ul class="lp-meta list-unstyled">
+										<li class="lp-cat">Форум сообщества</li>
+									</ul>
+									<h2 class="lp-title">Вы также можете присоединиться к нашему форуму, если хотите общаться с другими пользователями и получать мгновенные ответы. Присоединяйтесь к <u><a href="/forum/">форуму</a></u>.</h2>
+								</div>
+							</div>
+							<div class="col-sm-4 latest-post">
+								<img src="/assets/images/lpost4.jpg" alt="База знаний" class="img-responsive">
+								<div class="lp-inner row">
+									<ul class="lp-meta list-unstyled">
+										<li class="lp-cat">База знаний</li>
+									</ul>
+									<h2 class="lp-title">Вы можете посмотреть наш учебник о том, как настроить и использовать FTP, MySQL, установщик скриптов, перенаправление и многое другое. Откройте нашу <u><a href="/help/knowledgebase.php">базу знаний</a></u>.</h2>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+
+			</main>
+{% endblock %}
