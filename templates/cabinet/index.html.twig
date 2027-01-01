@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="{{ locale }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CHOST · Кабінет</title>
+<title>{{ 'cabinet.title'|trans }}</title>
 <link rel="stylesheet" href="/assets/css/design.css">
 <style>
 body { background: var(--mist); }
@@ -29,6 +29,9 @@ a.row:hover { border-color: var(--ink); }
 dt { font-size: .85rem; opacity: .65; }
 dd { font-weight: 600; overflow-wrap: anywhere; }
 .notice { padding: 1rem 1.25rem; border: 2px solid var(--ink); border-radius: 18px; background: var(--paper); max-width: none; margin: 0; }
+.cabinetLanguages { display: flex; flex-wrap: wrap; gap: .4rem; padding: .65rem .8rem; font-size: .85rem; }
+.cabinetLanguages a { width: auto; padding: .25rem .4rem; opacity: .72; }
+.cabinetLanguages a[aria-current] { opacity: 1; font-weight: 700; text-decoration: underline; }
 .appHeader { display: none; }
 @media (max-width: 760px) {
 	.app { display: block; }
@@ -52,92 +55,98 @@ dd { font-weight: 600; overflow-wrap: anywhere; }
 
 <header class="siteHeader appHeader">
 	<div class="wrap">
-		<a class="logo" href="/cabinet">CHOST</a>
-		<button type="button" class="menuToggle" popovertarget="menu" aria-label="Меню"><span></span></button>
+		<a class="logo" href="{{ path('cabinet', {'_locale': locale}) }}">CHOST</a>
+		<button type="button" class="menuToggle" popovertarget="menu" aria-label="{{ 'cabinet.menu'|trans }}"><span></span></button>
 		<nav id="menu" popover>
-			<button type="button" class="menuToggle menuClose" popovertarget="menu" popovertargetaction="hide" aria-label="Закрити меню"><span></span></button>
-	<a href="/cabinet" {{ view in ['sites', 'site'] ? 'aria-current="page"' }}>Мої сайти</a>
-	<a href="/cabinet/new" {{ view == 'new' ? 'aria-current="page"' }}>Новий сайт</a>
-	<a href="/cabinet/settings" {{ view == 'settings' ? 'aria-current="page"' }}>Налаштування</a>
-	<a href="{{ panel_url }}" target="_blank" rel="noopener">VistaPanel ↗</a>
-		<form method="post" action="/cabinet/logout"><input type="hidden" name="token" value="{{ token }}"><button class="out">Вийти</button></form>
+			<button type="button" class="menuToggle menuClose" popovertarget="menu" popovertargetaction="hide" aria-label="{{ 'nav.close'|trans }}"><span></span></button>
+			<a href="{{ path('cabinet', {'_locale': locale}) }}" {{ view in ['sites', 'site'] ? 'aria-current="page"' }}>{{ 'cabinet.sites'|trans }}</a>
+			<a href="{{ path('cabinet', {'_locale': locale, 'view': 'new'}) }}" {{ view == 'new' ? 'aria-current="page"' }}>{{ 'cabinet.new_site'|trans }}</a>
+			<a href="{{ path('cabinet', {'_locale': locale, 'view': 'settings'}) }}" {{ view == 'settings' ? 'aria-current="page"' }}>{{ 'cabinet.settings'|trans }}</a>
+			<a href="{{ panel_url }}" target="_blank" rel="noopener">VistaPanel ↗</a>
+			<nav class="cabinetLanguages" aria-label="{{ 'cabinet.language'|trans }}">
+				{% for code in ['uk', 'ru', 'en'] %}<a href="{{ path('cabinet', {'_locale': code, 'view': view, 'id': site.id|default(0)}) }}" lang="{{ code }}" {% if locale == code %}aria-current="page"{% endif %}>{{ ('language.' ~ code)|trans }}</a>{% endfor %}
+			</nav>
+			<form method="post" action="{{ path('cabinet', {'_locale': locale, 'view': 'logout'}) }}"><input type="hidden" name="token" value="{{ token }}"><button class="out">{{ 'cabinet.logout'|trans }}</button></form>
 		</nav>
 	</div>
 </header>
 <div class="app">
 <nav class="sidebar">
-	<a class="logo" href="/cabinet">CHOST</a>
-	<a href="/cabinet" {{ view in ['sites', 'site'] ? 'aria-current="page"' }}>Мої сайти</a>
-	<a href="/cabinet/new" {{ view == 'new' ? 'aria-current="page"' }}>Новий сайт</a>
-	<a href="/cabinet/settings" {{ view == 'settings' ? 'aria-current="page"' }}>Налаштування</a>
+	<a class="logo" href="{{ path('cabinet', {'_locale': locale}) }}">CHOST</a>
+	<a href="{{ path('cabinet', {'_locale': locale}) }}" {{ view in ['sites', 'site'] ? 'aria-current="page"' }}>{{ 'cabinet.sites'|trans }}</a>
+	<a href="{{ path('cabinet', {'_locale': locale, 'view': 'new'}) }}" {{ view == 'new' ? 'aria-current="page"' }}>{{ 'cabinet.new_site'|trans }}</a>
+	<a href="{{ path('cabinet', {'_locale': locale, 'view': 'settings'}) }}" {{ view == 'settings' ? 'aria-current="page"' }}>{{ 'cabinet.settings'|trans }}</a>
 	<a href="{{ panel_url }}" target="_blank" rel="noopener">VistaPanel ↗</a>
 	<p class="who">{{ user.email }}</p>
-	<form method="post" action="/cabinet/logout"><input type="hidden" name="token" value="{{ token }}"><button class="out">Вийти</button></form>
+	<nav class="cabinetLanguages" aria-label="{{ 'cabinet.language'|trans }}">
+		{% for code in ['uk', 'ru', 'en'] %}<a href="{{ path('cabinet', {'_locale': code, 'view': view, 'id': site.id|default(0)}) }}" lang="{{ code }}" {% if locale == code %}aria-current="page"{% endif %}>{{ ('language.' ~ code)|trans }}</a>{% endfor %}
+	</nav>
+	<form method="post" action="{{ path('cabinet', {'_locale': locale, 'view': 'logout'}) }}"><input type="hidden" name="token" value="{{ token }}"><button class="out">{{ 'cabinet.logout'|trans }}</button></form>
 </nav>
 <main><div class="inner">
 	{% if view == 'sites' %}
-		<div class="head"><h1>Мої сайти</h1><span class="badge">{{ sites|length }} з {{ max }}</span></div>
+		<div class="head"><h1>{{ 'cabinet.sites'|trans }}</h1><span class="badge">{{ sites|length }} / {{ max }}</span></div>
 		{{ _self.messages(error, notices) }}
 		{% for s in sites %}
-		<a class="row" href="/cabinet/site/{{ s.id }}"><strong>{{ s.domain }}</strong><span>{{ s.vp_username }}</span><span aria-hidden="true">→</span></a>
+		<a class="row" href="{{ path('cabinet', {'_locale': locale, 'view': 'site', 'id': s.id}) }}"><strong>{{ s.domain }}</strong><span>{{ s.vp_username }}</span><span aria-hidden="true">→</span></a>
 		{% else %}
-		<div class="card"><h2>Тут поки порожньо</h2><p>Створіть перший сайт: потрібна лише його адреса.</p></div>
+		<div class="card"><h2>{{ 'cabinet.empty.title'|trans }}</h2><p>{{ 'cabinet.empty.description'|trans }}</p></div>
 		{% endfor %}
-		{% if sites|length < max %}<div><a class="btn" href="/cabinet/new">Створити сайт</a></div>{% endif %}
+		{% if sites|length < max %}<div><a class="btn" href="{{ path('cabinet', {'_locale': locale, 'view': 'new'}) }}">{{ 'cabinet.create_site'|trans }}</a></div>{% endif %}
 	{% elseif view == 'new' %}
-		<div class="head"><h1>Новий сайт</h1></div>
+		<div class="head"><h1>{{ 'cabinet.new_site'|trans }}</h1></div>
 		{{ _self.messages(error, notices) }}
 		{% if sites|length < max %}
-		<form method="post" action="/cabinet/new" class="card contactForm">
+		<form method="post" action="{{ path('cabinet', {'_locale': locale, 'view': 'new'}) }}" class="card contactForm">
 			<input type="hidden" name="token" value="{{ token }}">
-			<label class="form-group" for="site-subdomain">Адреса сайту</label>
+			<label class="form-group" for="site-subdomain">{{ 'cabinet.site_address'|trans }}</label>
 			<div class="domain-choice">
 				<input class="form-control" id="site-subdomain" name="subdomain" placeholder="mysite" pattern="[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?" maxlength="63" autocomplete="off" autocapitalize="none" spellcheck="false" required>
 				<span aria-hidden="true">.</span>
-				<select class="form-control" aria-label="Домен реселера" name="domain_suffix" required>
+				<select class="form-control" aria-label="{{ 'cabinet.reseller_domain'|trans }}" name="domain_suffix" required>
 					{% for domain in reseller_domains %}<option value="{{ domain }}">{{ domain }}</option>{% endfor %}
 				</select>
 			</div>
-			<p>Введи назву сайту й вибери домен реселера.</p>
-			<button class="btn">Створити</button>
+			<p>{{ 'cabinet.site_address_help'|trans }}</p>
+			<button class="btn">{{ 'cabinet.create'|trans }}</button>
 		</form>
 		{% else %}
-		<div class="card"><p>Ви вже маєте {{ max }} сайти, це максимум.</p></div>
+		<div class="card"><p>{{ 'cabinet.site_limit'|trans({'%max%': max}) }}</p></div>
 		{% endif %}
 	{% elseif view == 'site' %}
 		<div class="head">
 			<h1>{{ site.domain }}</h1>
-			<span class="badge">{{ status == 'ACTIVE' ? 'Активний' : 'Статус невідомий' }}</span>
+			<span class="badge">{{ (status == 'ACTIVE' ? 'cabinet.status.active' : 'cabinet.status.unknown')|trans }}</span>
 		</div>
 		{{ _self.messages(error, notices) }}
 		<div class="head" style="justify-content:flex-start">
-			<a class="btn" href="{{ panel_url }}" target="_blank" rel="noopener">Відкрити VistaPanel</a>
-			<a class="btn" href="http://{{ site.domain }}" target="_blank" rel="noopener">Відкрити сайт</a>
+			<a class="btn" href="{{ panel_url }}" target="_blank" rel="noopener">{{ 'cabinet.open_vistapanel'|trans }}</a>
+			<a class="btn" href="http://{{ site.domain }}" target="_blank" rel="noopener">{{ 'cabinet.open_site'|trans }}</a>
 		</div>
 		<dl class="card facts">
-			<div><dt>Логін VistaPanel</dt><dd>{{ site.vp_username }}</dd></div>
-			<div><dt>Сервери імен</dt><dd>{{ site.nameservers|default('ще не отримані') }}</dd></div>
+			<div><dt>{{ 'cabinet.vistapanel_login'|trans }}</dt><dd>{{ site.vp_username }}</dd></div>
+			<div><dt>{{ 'cabinet.nameservers'|trans }}</dt><dd>{{ site.nameservers|default('cabinet.nameservers_pending'|trans) }}</dd></div>
 		</dl>
 		<div class="card">
-			<h2>Домени</h2>
+			<h2>{{ 'cabinet.domains'|trans }}</h2>
 			<ul class="list">{% for domain in domains %}<li>{{ domain }}</li>{% endfor %}</ul>
-			<p>Нові домени та піддомени додаються у VistaPanel.</p>
+			<p>{{ 'cabinet.domains_help'|trans }}</p>
 		</div>
-		<form method="post" action="/cabinet/password/{{ site.id }}" class="card contactForm">
+		<form method="post" action="{{ path('cabinet', {'_locale': locale, 'view': 'password', 'id': site.id}) }}" class="card contactForm">
 			<input type="hidden" name="token" value="{{ token }}">
-			<h2>Пароль VistaPanel</h2>
-			<label class="form-group">Новий пароль <input class="form-control" type="password" name="password" autocomplete="new-password" required></label>
-			<button class="btn">Змінити</button>
+			<h2>{{ 'cabinet.vistapanel_password'|trans }}</h2>
+			<label class="form-group">{{ 'cabinet.new_password'|trans }} <input class="form-control" type="password" name="password" autocomplete="new-password" required></label>
+			<button class="btn">{{ 'cabinet.change'|trans }}</button>
 		</form>
 	{% else %}
-		<div class="head"><h1>Налаштування</h1></div>
+		<div class="head"><h1>{{ 'cabinet.settings'|trans }}</h1></div>
 		{{ _self.messages(error, notices) }}
-		<form method="post" action="/cabinet/settings" class="card contactForm">
+		<form method="post" action="{{ path('cabinet', {'_locale': locale, 'view': 'settings'}) }}" class="card contactForm">
 			<input type="hidden" name="token" value="{{ token }}">
-			<h2>Пароль кабінету</h2>
-			<label class="form-group">Поточний <input class="form-control" type="password" name="current" autocomplete="current-password" required></label>
-			<label class="form-group">Новий <input class="form-control" type="password" name="password" autocomplete="new-password" required></label>
-			<button class="btn">Змінити</button>
+			<h2>{{ 'cabinet.portal_password'|trans }}</h2>
+			<label class="form-group">{{ 'cabinet.current_password'|trans }} <input class="form-control" type="password" name="current" autocomplete="current-password" required></label>
+			<label class="form-group">{{ 'cabinet.new_password'|trans }} <input class="form-control" type="password" name="password" autocomplete="new-password" required></label>
+			<button class="btn">{{ 'cabinet.change'|trans }}</button>
 		</form>
 	{% endif %}
 </div></main>

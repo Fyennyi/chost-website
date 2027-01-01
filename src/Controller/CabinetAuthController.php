@@ -75,7 +75,7 @@ final class CabinetAuthController extends AbstractController
 		$session->remove('cabinet_auth_token');
 		$session->set('user', $userId);
 
-		return $this->redirectToRoute('cabinet');
+		return $this->redirectToRoute('cabinet', ['_locale' => $_locale]);
 	}
 
 	private function allowAttempt(string $key, int $max): bool

@@ -35,7 +35,8 @@ final class CabinetController extends AbstractController
 	) {
 	}
 
-	#[Route('/cabinet/{view}/{id}', name: 'cabinet', requirements: ['view' => 'logout|new|site|password|settings', 'id' => '\d+'], defaults: ['view' => 'sites', 'id' => 0], methods: ['GET', 'POST'], locale: 'uk')]
+	#[Route('/{_locale}/cabinet/{view}/{id}', name: 'cabinet', requirements: ['_locale' => 'en|ru|uk', 'view' => 'sites|logout|new|site|password|settings', 'id' => '\d+'], defaults: ['view' => 'sites', 'id' => 0], methods: ['GET', 'POST'])]
+	#[Route('/cabinet/{view}/{id}', name: 'cabinet_legacy', requirements: ['view' => 'sites|logout|new|site|password|settings', 'id' => '\d+'], defaults: ['view' => 'sites', 'id' => 0], methods: ['GET', 'POST'], locale: 'uk')]
 	public function index(Request $request, string $view, int $id): Response
 	{
 		$session = $request->getSession();
@@ -44,7 +45,7 @@ final class CabinetController extends AbstractController
 		$user = $session->has('user') ? $this->store->byId($session->get('user')) : null;
 
 		if (!$user) {
-			return $this->redirectToRoute('site_page', ['_locale' => 'uk', 'page' => 'login']);
+			return $this->redirectToRoute('site_page', ['_locale' => $request->getLocale(), 'page' => 'login']);
 		}
 
 		$sites = $user ? $this->store->sites((int) $user['id']) : [];
@@ -58,7 +59,7 @@ final class CabinetController extends AbstractController
 		if ($request->isMethod('POST')) {
 			try {
 				if (!hash_equals($token, $request->request->getString('token'))) {
-					throw new \DomainException('Сторінка застаріла. Спробуйте ще раз.');
+					throw new \DomainException($this->trans('cabinet.error.expired'));
 				}
 
 				return $this->submit($request, $view, $user, $sites, $site);
@@ -66,7 +67,7 @@ final class CabinetController extends AbstractController
 				$error = $e->getMessage();
 			} catch (MofhException $e) {
 				$this->logger->error('MOFH: '.$e->getMessage());
-				$error = 'Сервер хостингу відхилив запит: '.$e->getMessage();
+				$error = $this->trans('cabinet.error.mofh', ['%message%' => $e->getMessage()]);
 			}
 		}
 
@@ -78,11 +79,12 @@ final class CabinetController extends AbstractController
 				$status = $this->api()->getDomain()->getUserByDomain($site['domain'])[0] ?? null;
 			} catch (MofhException|\DomainException $e) {
 				$this->logger->error('MOFH: '.$e->getMessage());
-				$error ??= 'Не вдалося отримати свіжі дані від сервера хостингу.';
+				$error ??= $this->trans('cabinet.error.hosting_unavailable');
 			}
 		}
 
 		$response = $this->render('cabinet/index.html.twig', [
+			'locale' => $request->getLocale(),
 			'control_panel_url' => rtrim($this->panelUrl, '/'),
 			'reseller_domains' => $this->configuredResellerDomains(),
 			'view' => $view === 'password' ? 'site' : $view,
@@ -112,53 +114,53 @@ final class CabinetController extends AbstractController
 		if ($view === 'logout') {
 			$session->invalidate();
 
-			return $this->redirectToRoute('site_page', ['_locale' => 'uk', 'page' => 'login']);
+			return $this->redirectToRoute('site_page', ['_locale' => $request->getLocale(), 'page' => 'login']);
 		}
 
 		if ($view === 'new') {
 			if (\count($sites) >= self::MAX_SITES) {
-				throw new \DomainException('Досягнуто ліміту: '.self::MAX_SITES.' сайти.');
+				throw new \DomainException($this->trans('cabinet.error.site_limit', ['%max%' => self::MAX_SITES]));
 			}
 			$subdomain = strtolower(trim($input->getString('subdomain')));
 			$domainSuffix = strtolower(trim($input->getString('domain_suffix')));
 			if (!preg_match('/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/', $subdomain)) {
-				throw new \DomainException('Назва сайту може містити латинські літери, цифри й дефіси; починатися та закінчуватися має літерою або цифрою.');
+				throw new \DomainException($this->trans('cabinet.error.invalid_subdomain'));
 			}
 			if (!in_array($domainSuffix, $this->configuredResellerDomains(), true)) {
-				throw new \DomainException('Оберіть домен реселера зі списку.');
+				throw new \DomainException($this->trans('cabinet.error.choose_domain'));
 			}
 			$domain = $subdomain.'.'.$domainSuffix;
 			$this->limit('create'.$user['id'], 5);
 			if (!$this->api()->getDomain()->checkAvailability($domain)) {
-				throw new \DomainException('Цей домен уже зайнятий.');
+				throw new \DomainException($this->trans('cabinet.error.domain_taken'));
 			}
 			$account = 'c'.substr(bin2hex(random_bytes(4)), 0, 7);
 			$secret = bin2hex(random_bytes(8));
 			$created = $this->api()->getAccount()->create(new CreateAccountRequest($account, $secret, $user['email'], $domain, $this->plan));
 			$new = $this->store->addSite((int) $user['id'], $account, $created->vPanelUsername, $domain, implode(', ', $created->nameservers));
-			$this->addFlash('notice', "Сайт створено. Пароль VistaPanel (показуємо лише раз): $secret");
+			$this->addFlash('notice', $this->trans('cabinet.notice.site_created', ['%password%' => $secret]));
 
-			return $this->redirectToRoute('cabinet', ['view' => 'site', 'id' => $new]);
+			return $this->redirectToRoute('cabinet', ['_locale' => $request->getLocale(), 'view' => 'site', 'id' => $new]);
 		}
 
 		if ($view === 'password') {
 			if (!preg_match('/^[A-Za-z0-9]{8,32}$/', $password)) {
-				throw new \DomainException('Пароль хостингу: від 8 до 32 латинських літер і цифр.');
+				throw new \DomainException($this->trans('cabinet.error.invalid_hosting_password'));
 			}
 			$this->api()->getAccount()->changePassword($site['account'], $password);
-			$this->addFlash('notice', 'Пароль VistaPanel змінено.');
+			$this->addFlash('notice', $this->trans('cabinet.notice.hosting_password_changed'));
 
-			return $this->redirectToRoute('cabinet', ['view' => 'site', 'id' => $site['id']]);
+			return $this->redirectToRoute('cabinet', ['_locale' => $request->getLocale(), 'view' => 'site', 'id' => $site['id']]);
 		}
 		if ($view === 'settings') {
 			$this->limit('settings'.$user['id'], 10);
 			if (!password_verify($input->getString('current'), $user['password']) || \strlen($password) < 8) {
-				throw new \DomainException('Перевірте поточний пароль. Новий має бути від 8 символів.');
+				throw new \DomainException($this->trans('cabinet.error.invalid_portal_password'));
 			}
 			$this->store->setPassword((int) $user['id'], $password);
-			$this->addFlash('notice', 'Пароль кабінету змінено.');
+			$this->addFlash('notice', $this->trans('cabinet.notice.portal_password_changed'));
 
-			return $this->redirectToRoute('cabinet', ['view' => 'settings']);
+			return $this->redirectToRoute('cabinet', ['_locale' => $request->getLocale(), 'view' => 'settings']);
 		}
 
 		throw $this->createNotFoundException();
@@ -169,7 +171,7 @@ final class CabinetController extends AbstractController
 		$item = $this->cache->getItem('cabinet_'.hash('sha256', $key));
 		[$count, $until] = $item->get() ?? [0, time() + 900];
 		if ($count >= $max) {
-			throw new \DomainException('Забагато спроб. Зачекайте 15 хвилин.');
+			throw new \DomainException($this->trans('cabinet.error.rate_limited'));
 		}
 		$this->cache->save($item->set([$count + 1, $until])->expiresAt(new \DateTimeImmutable("@$until")));
 	}
@@ -186,7 +188,7 @@ final class CabinetController extends AbstractController
 	private function api(): Client
 	{
 		if ($this->apiUsername === '' || $this->apiKey === '') {
-			throw new \DomainException('Кабінет ще не підключений до сервера хостингу.');
+			throw new \DomainException($this->trans('cabinet.error.not_connected'));
 		}
 
 		return new Client(new Connection($this->apiUsername, $this->apiKey), new HttpClient(['timeout' => 20]), new HttpFactory());
