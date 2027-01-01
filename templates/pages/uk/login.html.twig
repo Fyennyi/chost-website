@@ -7,7 +7,7 @@
     <div class="card">
       <h2>Увійти у панель управління VistaPanel</h2>
       <p>Увійдіть у свою панель управління VistaPanel, щоб дізнатися більше про акаунт та налаштувати його.</p>
-      <form action="http://cpanel.{{ control_panel_url }}/login.php" class="contactForm" id="contactForm" method="post" name="login">
+      <form action="{{ control_panel_url }}/login.php" class="contactForm" id="contactForm" method="post" name="login">
 <div class="form-group">
 <label for="mod_login_username">Ім'я користувача</label>
 <input class="form-control" id="mod_login_username" name="uname" placeholder="ім'я користувача" type="text" value="aooss_"/>
@@ -39,7 +39,7 @@
       <h2>Корисне інфо</h2>
       <ul class="info">
         <li><h3>Не можете ввійти?</h3><p>Можливо ви забули пароль? <u><a href="https://panel.byethost.com/lostpassword.php">Скинути пароль</a></u>.</p></li>
-        <li><h3>Не працює форма входу?</h3><p>Якщо ви не можете ввійти у аккаунт через форму на цій сторінці, то спробуйте <u><a href="http://cpanel.{{ control_panel_url }}/">ввійти тут</a></u>.</p></li>
+        <li><h3>Не працює форма входу?</h3><p>Якщо ви не можете ввійти у аккаунт через форму на цій сторінці, то спробуйте <u><a href="{{ control_panel_url }}/">ввійти тут</a></u>.</p></li>
         <li><h3>Не маєте акаунта?</h3><p><u><a href="/uk/signup/">Створити акаунт тут</a></u>.</p></li>
       </ul>
     </div>

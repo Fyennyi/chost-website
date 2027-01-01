@@ -7,7 +7,7 @@
     <div class="card">
       <h2>Log in to the VistaPanel control panel</h2>
       <p>Log in to your VistaPanel control panel to learn more about and set up your account.</p>
-      <form action="https://cpanel.{{ control_panel_url }}/login.php" class="contactForm" id="contactForm" method="post" name="login">
+      <form action="{{ control_panel_url }}/login.php" class="contactForm" id="contactForm" method="post" name="login">
 <div class="form-group">
 <label for="mod_login_username">Username</label>
 <input class="form-control" id="mod_login_username" name="uname" placeholder=" " type="text" value="aooss_"/>
@@ -39,7 +39,7 @@
       <h2>Useful info</h2>
       <ul class="info">
         <li><h3>Can't log in?</h3><p>Maybe you forgot your password? <u><a href="https://panel.byethost.com/lostpassword.php">Reset password</a></u>.</p></li>
-        <li><h3>Is the login form not working?</h3><p>If you can't log in to your account via the form on this page, try it <u><a href="http://cpanel.{{ control_panel_url }}/">log in here</a></u>.</p></li>
+        <li><h3>Is the login form not working?</h3><p>If you can't log in to your account via the form on this page, try it <u><a href="{{ control_panel_url }}/">log in here</a></u>.</p></li>
         <li><h3>Don't have an account?</h3><p><u><a href="/en/signup/">Create an account here</a></u>.</p></li>
       </ul>
     </div>
