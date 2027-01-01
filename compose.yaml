@@ -1,0 +1,34 @@
+services:
+  php:
+    build:
+      context: .
+      target: php
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: "0"
+      APP_SECRET: ${APP_SECRET:?Set APP_SECRET in .env.deploy}
+      SITE_CONTROL_PANEL_URL: ${SITE_CONTROL_PANEL_URL:-https://cpanel.chost.pp.ua}
+    expose:
+      - "9000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      target: web
+    depends_on:
+      - php
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN in .env.deploy}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

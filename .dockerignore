@@ -1,0 +1,7 @@
+.git
+.env.local
+.env.*.local
+.env.deploy
+vendor
+var
+node_modules
