@@ -1,6 +1,6 @@
 # CHOST Website
 
-CHOST's multilingual public website, refactored to Symfony 7.4 and Twig. The site has Ukrainian, English, and Russian pages and keeps the existing `/uk/`, `/en/`, and `/ru/` URLs.
+CHOST's multilingual public website, refactored to Symfony 7.4 and Twig. The site is available in Ukrainian and English under `/uk/` and `/en/`.
 
 ## Local development
 
@@ -11,7 +11,7 @@ composer install
 APP_ENV=dev APP_SECRET=local-development-secret symfony server:start --no-tls --listen-ip=127.0.0.1 --port=8000
 ```
 
-Open `http://127.0.0.1:8000/`. The root redirects to `/uk/`; language pages are available under `/uk/`, `/en/`, and `/ru/`.
+Open `http://127.0.0.1:8000/`. The root redirects to `/uk/`; language pages are available under `/uk/` and `/en/`.
 
 The login, registration, and domain search forms still submit to iFastNet and cPanel. The support and knowledge-base links lead to the existing external helpdesk, which is not part of this repository. The terms page embeds iFastNet's terms page.
 

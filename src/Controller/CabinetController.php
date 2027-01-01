@@ -35,7 +35,7 @@ final class CabinetController extends AbstractController
 	) {
 	}
 
-	#[Route('/{_locale}/cabinet/{view}/{id}', name: 'cabinet', requirements: ['_locale' => 'en|ru|uk', 'view' => 'sites|logout|new|site|password|settings', 'id' => '\d+'], defaults: ['view' => 'sites', 'id' => 0], methods: ['GET', 'POST'])]
+	#[Route('/{_locale}/cabinet/{view}/{id}', name: 'cabinet', requirements: ['_locale' => 'en|uk', 'view' => 'sites|logout|new|site|password|settings', 'id' => '\d+'], defaults: ['view' => 'sites', 'id' => 0], methods: ['GET', 'POST'])]
 	public function index(Request $request, string $view, int $id): Response
 	{
 		$session = $request->getSession();

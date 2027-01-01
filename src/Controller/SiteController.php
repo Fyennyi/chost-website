@@ -27,7 +27,7 @@ final class SiteController extends AbstractController
 		return $this->redirectToRoute('site_home', ['_locale' => 'uk']);
 	}
 
-	#[Route('/{_locale}/', name: 'site_home', requirements: ['_locale' => 'en|ru|uk'], methods: ['GET'])]
+	#[Route('/{_locale}/', name: 'site_home', requirements: ['_locale' => 'en|uk'], methods: ['GET'])]
 	public function home(Request $request, string $_locale): Response
 	{
 		return $this->renderPage($request, $_locale, 'home');
@@ -36,7 +36,7 @@ final class SiteController extends AbstractController
 	#[Route(
 		'/{_locale}/{page}/',
 		name: 'site_page',
-		requirements: ['_locale' => 'en|ru|uk', 'page' => 'login|signup|support|whyus'],
+		requirements: ['_locale' => 'en|uk', 'page' => 'login|signup|support|whyus'],
 		methods: ['GET']
 	)]
 	public function page(Request $request, string $_locale, string $page): Response

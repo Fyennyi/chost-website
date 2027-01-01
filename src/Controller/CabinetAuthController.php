@@ -24,7 +24,7 @@ final class CabinetAuthController extends AbstractController
 	) {
 	}
 
-	#[Route('/{_locale}/{page}/', name: 'cabinet_auth_submit', requirements: ['_locale' => 'en|ru|uk', 'page' => 'login|signup'], methods: ['POST'])]
+	#[Route('/{_locale}/{page}/', name: 'cabinet_auth_submit', requirements: ['_locale' => 'en|uk', 'page' => 'login|signup'], methods: ['POST'])]
 	public function submit(Request $request, string $_locale, string $page): RedirectResponse
 	{
 		$session = $request->getSession();

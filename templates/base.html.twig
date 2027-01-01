@@ -23,7 +23,7 @@
 
 		<link rel="stylesheet" href="/assets/css/design.css">
 
-		{% if page == 'home' and app.request.locale in ['en', 'ru'] %}
+		{% if page == 'home' and app.request.locale == 'en' %}
 			<script data-ad-client="ca-pub-6996692014818302" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 		{% endif %}
 		{% if page == 'home' and app.request.locale == 'en' %}
@@ -46,7 +46,7 @@
 				<details class="languageSwitcher">
 					<summary aria-label="{{ 'footer.site_language'|trans }}">{{ locale|upper }}</summary>
 					<ul>
-						{% for code in ['uk', 'ru', 'en'] %}
+						{% for code in ['uk', 'en'] %}
 							{% if page == 'terms' %}
 								{% set url = path('site_terms') %}
 							{% elseif page == 'home' %}

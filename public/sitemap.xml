@@ -63,37 +63,6 @@
  </url>
 
  <url>
-  <loc>http://chost.pp.ua/ru/</loc>
-  <changefreq>weekly</changefreq>
-  <lastmod>2021-01-23T10:20:03+00:00</lastmod>
-  <priority>1.00</priority>
- </url>
- <url>
-  <loc>http://chost.pp.ua/ru/support/</loc>
-  <changefreq>weekly</changefreq>
-  <lastmod>2021-01-23T10:20:03+00:00</lastmod>
-  <priority>0.80</priority>
- </url>
- <url>
-  <loc>http://chost.pp.ua/ru/signup/</loc>
-  <changefreq>weekly</changefreq>
-  <lastmod>2021-01-23T10:20:03+00:00</lastmod>
-  <priority>0.80</priority>
- </url>
- <url>
-  <loc>http://chost.pp.ua/ru/login/</loc>
-  <changefreq>weekly</changefreq>
-  <lastmod>2021-01-23T10:20:03+00:00</lastmod>
-  <priority>0.80</priority>
- </url>
- <url>
-  <loc>http://chost.pp.ua/ru/whyus/</loc>
-  <changefreq>weekly</changefreq>
-  <lastmod>2021-01-23T10:20:03+00:00</lastmod>
-  <priority>0.80</priority>
- </url>
-
- <url>
   <loc>http://chost.pp.ua/en/</loc>
   <changefreq>weekly</changefreq>
   <lastmod>2021-01-23T10:20:03+00:00</lastmod>
