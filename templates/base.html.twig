@@ -35,7 +35,9 @@
 		<header class="siteHeader">
 			<div class="wrap">
 				<a class="logo" href="{{ path('site_home', {'_locale': locale}) }}">CHOST</a>
-				<nav>
+				<button type="button" class="menuToggle" popovertarget="menu" aria-label="{{ 'nav.toggle'|trans }}"><span></span></button>
+				<nav id="menu" popover>
+					<button type="button" class="menuClose" popovertarget="menu" popovertargetaction="hide" aria-label="{{ 'nav.close'|trans }}">×</button>
 					<a href="{{ path('site_home', {'_locale': locale}) }}" {% if page == 'home' %}aria-current="page"{% endif %}>{{ 'nav.home'|trans }}</a>
 					{% for item in ['support', 'whyus', 'signup', 'login'] %}
 						<a href="{{ path('site_page', {'_locale': locale, 'page': item}) }}" {% if page == item %}aria-current="page"{% endif %}>{{ ('nav.' ~ item)|trans }}</a>
