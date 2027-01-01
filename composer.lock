@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6ca9d7ac4005cc47c2d287167868edd7",
+    "content-hash": "fd09814b8a802021e1819bc3a38a7499",
     "packages": [
         {
             "name": "fyennyi/mofh-api-client",
-            "version": "v0.1.4",
+            "version": "v0.1.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fyennyi/mofh-api-client.git",
-                "reference": "be6fde93267bf7295ce0c09f90976b15bdad71e4"
+                "reference": "dd5b219f29f3f11df86387b4fdd8e6b792746eae"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fyennyi/mofh-api-client/zipball/be6fde93267bf7295ce0c09f90976b15bdad71e4",
-                "reference": "be6fde93267bf7295ce0c09f90976b15bdad71e4",
+                "url": "https://api.github.com/repos/Fyennyi/mofh-api-client/zipball/dd5b219f29f3f11df86387b4fdd8e6b792746eae",
+                "reference": "dd5b219f29f3f11df86387b4fdd8e6b792746eae",
                 "shasum": ""
             },
             "require": {
@@ -53,7 +53,7 @@
             "description": "PSR-compliant MyOwnFreeHost API Client.",
             "support": {
                 "issues": "https://github.com/Fyennyi/mofh-api-client/issues",
-                "source": "https://github.com/Fyennyi/mofh-api-client/tree/v0.1.4"
+                "source": "https://github.com/Fyennyi/mofh-api-client/tree/v0.1.5"
             },
             "funding": [
                 {
@@ -65,8 +65,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2027-01-01T08:55:14+00:00",
-            "published-time": "2027-01-01T08:56:54+00:00"
+            "time": "2027-01-01T08:59:34+00:00",
+            "published-time": "2027-01-01T09:00:20+00:00"
         },
         {
             "name": "guzzlehttp/guzzle",
