@@ -37,17 +37,20 @@ final class CabinetController extends AbstractController
 	#[Route('/cabinet/{view}/{id}', name: 'cabinet', requirements: ['view' => 'register|login|logout|new|site|password|settings', 'id' => '\d+'], defaults: ['view' => 'sites', 'id' => 0], methods: ['GET', 'POST'], locale: 'uk')]
 	public function index(Request $request, string $view, int $id): Response
 	{
+		if (\in_array($view, ['login', 'register'], true)) {
+			return $this->redirectToRoute('site_page', [
+				'_locale' => 'uk',
+				'page' => $view === 'register' ? 'signup' : 'login',
+			], Response::HTTP_SEE_OTHER);
+		}
+
 		$session = $request->getSession();
 		$token = $session->get('token') ?? bin2hex(random_bytes(32));
 		$session->set('token', $token);
 		$user = $session->has('user') ? $this->store->byId($session->get('user')) : null;
-		$guest = \in_array($view, ['login', 'register'], true);
 
-		if (!$user && !$guest) {
-			return $this->redirectToRoute('cabinet', ['view' => 'login']);
-		}
-		if ($user && $guest) {
-			return $this->redirectToRoute('cabinet');
+		if (!$user) {
+			return $this->redirectToRoute('site_page', ['_locale' => 'uk', 'page' => 'login']);
 		}
 
 		$sites = $user ? $this->store->sites((int) $user['id']) : [];
@@ -85,8 +88,7 @@ final class CabinetController extends AbstractController
 			}
 		}
 
-		$response = $this->render($guest ? 'cabinet/guest.html.twig' : 'cabinet/index.html.twig', [
-			'page' => $view === 'register' ? 'signup' : 'login',
+		$response = $this->render('cabinet/index.html.twig', [
 			'control_panel_url' => rtrim($this->panelUrl, '/'),
 			'view' => $view === 'password' ? 'site' : $view,
 			'user' => $user,
@@ -115,31 +117,7 @@ final class CabinetController extends AbstractController
 		if ($view === 'logout') {
 			$session->invalidate();
 
-			return $this->redirectToRoute('cabinet', ['view' => 'login']);
-		}
-
-		if ($view === 'register' || $view === 'login') {
-			$this->limit($view.$request->getClientIp(), $view === 'login' ? 10 : 5);
-			$email = mb_strtolower(trim($input->getString('email')));
-			if ($view === 'register') {
-				if (!filter_var($email, FILTER_VALIDATE_EMAIL) || \strlen($password) < 8) {
-					throw new \DomainException('Вкажіть справжній email і пароль від 8 символів.');
-				}
-				if ($this->store->byEmail($email)) {
-					throw new \DomainException('Такий email уже зареєстрований.');
-				}
-				$id = $this->store->add($email, $password);
-			} else {
-				$found = $this->store->byEmail($email);
-				if (!$found || !password_verify($password, $found['password'])) {
-					throw new \DomainException('Неправильний email або пароль.');
-				}
-				$id = (int) $found['id'];
-			}
-			$session->migrate(true);
-			$session->set('user', $id);
-
-			return $this->redirectToRoute('cabinet');
+			return $this->redirectToRoute('site_page', ['_locale' => 'uk', 'page' => 'login']);
 		}
 
 		if ($view === 'new') {
