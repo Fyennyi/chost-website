@@ -7,7 +7,7 @@
     <div class="card">
       <h2>Log in to the VistaPanel control panel</h2>
       <p>Log in to your VistaPanel control panel to learn more about and set up your account.</p>
-      <form action="{{ control_panel_url }}/login.php" class="contactForm" id="contactForm" method="post" name="login">
+      <form action="{{ control_panel_url }}/login.php" class="contactForm" id="contactForm" method="post" name="login"{% if recaptcha_site_key %} data-recaptcha-site-key="{{ recaptcha_site_key|e('html_attr') }}"{% endif %}>
 <div class="form-group">
 <label for="mod_login_username">Username</label>
 <input class="form-control" id="mod_login_username" name="uname" placeholder=" " type="text" value="aooss_"/>
@@ -30,26 +30,34 @@
 {% if recaptcha_site_key %}
 <p class="notice" id="login-recaptcha-error" role="alert" hidden>Could not verify the request. Refresh the page and try again.</p>
 <script>
-  async function onLoginCaptchaVerified(token) {
+  document.getElementById('contactForm').addEventListener('submit', async (event) => {
+    const form = event.currentTarget;
+    if (form.dataset.recaptchaVerified === 'true') return;
+    event.preventDefault();
+    const submitButton = event.submitter;
+    if (submitButton) submitButton.disabled = true;
+    const error = document.getElementById('login-recaptcha-error');
+    error.hidden = true;
     try {
-      const response = await fetch('/recaptcha/verify', {
+      if (!window.grecaptcha?.enterprise) throw new Error();
+      await new Promise((resolve) => window.grecaptcha.enterprise.ready(resolve));
+      const token = await window.grecaptcha.enterprise.execute(form.dataset.recaptchaSiteKey, { action: 'LOGIN' });
+      const response = await fetch('{{ path('recaptcha_verify') }}', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ token })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token })
       });
       if (!response.ok) throw new Error();
-      HTMLFormElement.prototype.submit.call(document.getElementById('contactForm'));
+      form.dataset.recaptchaVerified = 'true';
+      HTMLFormElement.prototype.submit.call(form);
     } catch {
-      document.getElementById('login-recaptcha-error').hidden = false;
-      if (window.grecaptcha) window.grecaptcha.reset();
+      error.hidden = false;
+      if (submitButton) submitButton.disabled = false;
     }
-  }
-  function onLoginCaptchaError() {
-    document.getElementById('login-recaptcha-error').hidden = false;
-  }
+  });
 </script>
 <input name="submit" type="hidden" value="Login"/>
-<input class="btn g-recaptcha" data-callback="onLoginCaptchaVerified" data-error-callback="onLoginCaptchaError" data-sitekey="{{ recaptcha_site_key|e('html_attr') }}" type="submit" value="LOGIN"/>
+<input class="btn" type="submit" value="LOGIN"/>
 {% else %}
 <input name="submit" type="hidden" value="Login"/>
 <input class="btn" type="submit" value="LOGIN"/>

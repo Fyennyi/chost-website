@@ -109,7 +109,7 @@
 			data-close-text="{{ 'cookie.close'|trans|e('html_attr') }}" data-message="{{ 'cookie.message'|trans|e('html_attr') }}"
 			data-linkmsg="{{ 'cookie.link'|trans|e('html_attr') }}" data-moreinfo="{{ 'cookie.more_info'|trans|e('html_attr') }}"></script>
 		{% if page in ['login', 'signup'] %}<script src="/assets/js/passwordview.js"></script>{% endif %}
-		{% if page == 'login' and recaptcha_site_key|default('') %}<script async defer src="https://www.google.com/recaptcha/api.js?hl={{ app.request.locale|e('html_attr') }}"></script>{% endif %}
+		{% if page == 'login' and recaptcha_site_key|default('') %}<script async defer src="https://www.google.com/recaptcha/enterprise.js?render={{ recaptcha_site_key|url_encode }}&hl={{ app.request.locale|e('html_attr') }}"></script>{% endif %}
 		<script type="text/javascript">
 			var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 			(function(){
