@@ -30,6 +30,7 @@ final class CabinetController extends AbstractController
 		#[Autowire('%env(MOFH_API_USERNAME)%')] private readonly string $apiUsername,
 		#[Autowire('%env(MOFH_API_KEY)%')] private readonly string $apiKey,
 		#[Autowire('%env(MOFH_PLAN)%')] private readonly string $plan,
+		#[Autowire('%env(csv:MOFH_RESELLER_DOMAINS)%')] private readonly array $resellerDomains,
 		#[Autowire('%env(SITE_CONTROL_PANEL_URL)%')] private readonly string $panelUrl
 	) {
 	}
@@ -83,6 +84,7 @@ final class CabinetController extends AbstractController
 
 		$response = $this->render('cabinet/index.html.twig', [
 			'control_panel_url' => rtrim($this->panelUrl, '/'),
+			'reseller_domains' => $this->configuredResellerDomains(),
 			'view' => $view === 'password' ? 'site' : $view,
 			'user' => $user,
 			'sites' => $sites,
@@ -117,10 +119,15 @@ final class CabinetController extends AbstractController
 			if (\count($sites) >= self::MAX_SITES) {
 				throw new \DomainException('Досягнуто ліміту: '.self::MAX_SITES.' сайти.');
 			}
-			$domain = strtolower(trim($input->getString('domain')));
-			if (!preg_match('/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/', $domain)) {
-				throw new \DomainException('Введіть домен повністю, наприклад mysite.example.com.');
+			$subdomain = strtolower(trim($input->getString('subdomain')));
+			$domainSuffix = strtolower(trim($input->getString('domain_suffix')));
+			if (!preg_match('/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/', $subdomain)) {
+				throw new \DomainException('Назва сайту може містити латинські літери, цифри й дефіси; починатися та закінчуватися має літерою або цифрою.');
 			}
+			if (!in_array($domainSuffix, $this->configuredResellerDomains(), true)) {
+				throw new \DomainException('Оберіть домен реселера зі списку.');
+			}
+			$domain = $subdomain.'.'.$domainSuffix;
 			$this->limit('create'.$user['id'], 5);
 			if (!$this->api()->getDomain()->checkAvailability($domain)) {
 				throw new \DomainException('Цей домен уже зайнятий.');
@@ -165,6 +172,15 @@ final class CabinetController extends AbstractController
 			throw new \DomainException('Забагато спроб. Зачекайте 15 хвилин.');
 		}
 		$this->cache->save($item->set([$count + 1, $until])->expiresAt(new \DateTimeImmutable("@$until")));
+	}
+
+	/** @return list<string> */
+	private function configuredResellerDomains(): array
+	{
+		$domains = array_map(static fn (string $domain): string => strtolower(trim($domain)), $this->resellerDomains);
+		$domains = array_filter($domains, static fn (string $domain): bool => preg_match('/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/', $domain) === 1);
+
+		return array_values(array_unique($domains));
 	}
 
 	private function api(): Client

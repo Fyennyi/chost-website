@@ -19,6 +19,9 @@ body { background: var(--mist); }
 .inner { max-width: 960px; display: grid; gap: 1.25rem; align-content: start; }
 .head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
 .badge { padding: .2rem .8rem; border: 2px solid var(--ink); border-radius: var(--pill); font-size: .85rem; font-weight: 600; }
+.domain-choice { display: flex; align-items: center; gap: .5rem; }
+.domain-choice input { flex: 1; min-width: 0; }
+.domain-choice select { width: auto; max-width: 55%; }
 .row { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem; border: 1px solid var(--rule); border-radius: 18px; background: var(--paper); text-decoration: none; }
 a.row:hover { border-color: var(--ink); }
 .row strong { font: 600 1.1rem var(--display); overflow-wrap: anywhere; }
@@ -34,6 +37,10 @@ dd { font-weight: 600; overflow-wrap: anywhere; }
 	.appHeader .menuToggle:not(.menuClose) { margin-left: auto; }
 	.appHeader nav form { display: contents; }
 	.appHeader .out { width: 100%; padding: 1.1rem 0; border: 0; border-bottom: 1px solid rgb(255 255 255 / .25); background: none; color: inherit; font: 500 1.35rem var(--display); text-align: left; cursor: pointer; }
+}
+@media (max-width: 480px) {
+	.domain-choice { flex-wrap: wrap; }
+	.domain-choice input, .domain-choice select { width: 100%; max-width: none; }
 }
 </style>
 </head>
@@ -83,7 +90,15 @@ dd { font-weight: 600; overflow-wrap: anywhere; }
 		{% if sites|length < max %}
 		<form method="post" action="/cabinet/new" class="card contactForm">
 			<input type="hidden" name="token" value="{{ token }}">
-			<label class="form-group">Адреса сайту <input class="form-control" name="domain" placeholder="mysite.example.com" required></label>
+			<label class="form-group" for="site-subdomain">Адреса сайту</label>
+			<div class="domain-choice">
+				<input class="form-control" id="site-subdomain" name="subdomain" placeholder="mysite" pattern="[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?" maxlength="63" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+				<span aria-hidden="true">.</span>
+				<select class="form-control" aria-label="Домен реселера" name="domain_suffix" required>
+					{% for domain in reseller_domains %}<option value="{{ domain }}">{{ domain }}</option>{% endfor %}
+				</select>
+			</div>
+			<p>Введи назву сайту й вибери домен реселера.</p>
 			<button class="btn">Створити</button>
 		</form>
 		{% else %}
