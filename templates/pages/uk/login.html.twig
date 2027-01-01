@@ -27,7 +27,33 @@
 <option value="Ukrainian">Українська</option>
 </select>
 </div>
-<input class="btn" name="submit" type="submit" value="УВІЙТИ"/>
+{% if recaptcha_site_key %}
+<p class="notice" id="login-recaptcha-error" role="alert" hidden>Не вдалося перевірити запит. Оновіть сторінку й спробуйте ще раз.</p>
+<script>
+  async function onLoginCaptchaVerified(token) {
+    try {
+      const response = await fetch('/recaptcha/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ token })
+      });
+      if (!response.ok) throw new Error();
+      HTMLFormElement.prototype.submit.call(document.getElementById('contactForm'));
+    } catch {
+      document.getElementById('login-recaptcha-error').hidden = false;
+      if (window.grecaptcha) window.grecaptcha.reset();
+    }
+  }
+  function onLoginCaptchaError() {
+    document.getElementById('login-recaptcha-error').hidden = false;
+  }
+</script>
+<input name="submit" type="hidden" value="Login"/>
+<input class="btn g-recaptcha" data-callback="onLoginCaptchaVerified" data-error-callback="onLoginCaptchaError" data-sitekey="{{ recaptcha_site_key|e('html_attr') }}" type="submit" value="УВІЙТИ"/>
+{% else %}
+<input name="submit" type="hidden" value="Login"/>
+<input class="btn" type="submit" value="УВІЙТИ"/>
+{% endif %}
 </form>
     </div>
     <div>

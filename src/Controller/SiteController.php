@@ -14,7 +14,9 @@ final class SiteController extends AbstractController
 {
 	public function __construct(
 		#[Autowire('%env(SITE_CONTROL_PANEL_URL)%')]
-		private readonly string $controlPanelUrl
+		private readonly string $controlPanelUrl,
+		#[Autowire('%env(SITE_RECAPTCHA_SITE_KEY)%')]
+		private readonly string $recaptchaSiteKey
 	) {
 	}
 
@@ -55,6 +57,7 @@ final class SiteController extends AbstractController
 		$context = [
 			'page' => $page,
 			'control_panel_url' => rtrim($this->controlPanelUrl, '/'),
+			'recaptcha_site_key' => $this->recaptchaSiteKey,
 		];
 
 		if ($page === 'signup') {
