@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Cabinet\HostingPlanCatalog;
 use App\Cabinet\Store;
 use Fyennyi\MofhApi\Client;
 use Fyennyi\MofhApi\Connection;
@@ -25,11 +26,11 @@ final class CabinetController extends AbstractController
 
 	public function __construct(
 		private readonly Store $store,
+		private readonly HostingPlanCatalog $plans,
 		private readonly CacheItemPoolInterface $cache,
 		private readonly LoggerInterface $logger,
 		#[Autowire('%env(MOFH_API_USERNAME)%')] private readonly string $apiUsername,
 		#[Autowire('%env(MOFH_API_KEY)%')] private readonly string $apiKey,
-		#[Autowire('%env(MOFH_PLAN)%')] private readonly string $plan,
 		#[Autowire('%env(csv:MOFH_RESELLER_DOMAINS)%')] private readonly array $resellerDomains,
 		#[Autowire('%env(SITE_CONTROL_PANEL_URL)%')] private readonly string $panelUrl
 	) {
@@ -44,10 +45,24 @@ final class CabinetController extends AbstractController
 		$user = $session->has('user') ? $this->store->byId($session->get('user')) : null;
 
 		if (!$user) {
-			return $this->redirectToRoute('site_page', ['_locale' => $request->getLocale(), 'page' => 'login']);
+			$parameters = ['_locale' => $request->getLocale(), 'page' => 'login'];
+			$plan = $this->plans->get($request->query->getString('plan'));
+			if ($plan !== null) {
+				$parameters['plan'] = $request->query->getString('plan');
+			}
+
+			return $this->redirectToRoute('site_page', $parameters);
 		}
 
 		$sites = $user ? $this->store->sites((int) $user['id']) : [];
+		$pendingPlan = $session->get('pending_hosting_plan');
+		$queryPlan = $request->query->getString('plan');
+		$selectedPlan = '';
+		if (is_string($pendingPlan) && $this->plans->get($pendingPlan) !== null) {
+			$selectedPlan = $pendingPlan;
+		} elseif ($this->plans->get($queryPlan) !== null) {
+			$selectedPlan = $queryPlan;
+		}
 		// Лише власні сайти: чужий id дає 404.
 		$site = array_column($sites, null, 'id')[$id] ?? null;
 		if (\in_array($view, ['site', 'password'], true) && !$site) {
@@ -67,6 +82,12 @@ final class CabinetController extends AbstractController
 			} catch (MofhException $e) {
 				$this->logger->error('MOFH: '.$e->getMessage());
 				$error = $this->trans('cabinet.error.mofh', ['%message%' => $e->getMessage()]);
+			}
+		}
+		if ($view === 'new' && $request->isMethod('POST')) {
+			$submittedPlan = $request->request->getString('hosting_plan');
+			if ($this->plans->get($submittedPlan) !== null) {
+				$selectedPlan = $submittedPlan;
 			}
 		}
 
@@ -94,6 +115,8 @@ final class CabinetController extends AbstractController
 			'token' => $token,
 			'error' => $error,
 			'notices' => $session->getFlashBag()->get('notice'),
+			'hosting_plans' => $this->plans->all(),
+			'selected_plan' => $selectedPlan,
 			'domains' => $domains ?: array_filter([$site['domain'] ?? null]),
 			'status' => $status,
 			'panel_url' => 'https://cpanel.'.preg_replace('~^(https?://)?(cpanel\.)?~', '', rtrim($this->panelUrl, '/')),
@@ -128,15 +151,28 @@ final class CabinetController extends AbstractController
 			if (!in_array($domainSuffix, $this->configuredResellerDomains(), true)) {
 				throw new \DomainException($this->trans('cabinet.error.choose_domain'));
 			}
+			$planKey = $input->getString('hosting_plan');
+			$plan = $this->plans->get($planKey);
+			if ($plan === null) {
+				throw new \DomainException($this->trans('cabinet.error.choose_plan'));
+			}
 			$domain = $subdomain.'.'.$domainSuffix;
 			$this->limit('create'.$user['id'], 5);
 			if (!$this->api()->getDomain()->checkAvailability($domain)) {
 				throw new \DomainException($this->trans('cabinet.error.domain_taken'));
 			}
+			$availablePlans = array_map(
+				static fn (\Fyennyi\MofhApi\Dto\System\Package $package): string => $package->name,
+				$this->api()->getSystem()->getPackages()
+			);
+			if (!in_array($plan['package'], $availablePlans, true)) {
+				throw new \DomainException($this->trans('cabinet.error.plan_unavailable'));
+			}
 			$account = 'c'.substr(bin2hex(random_bytes(4)), 0, 7);
 			$secret = bin2hex(random_bytes(8));
-			$created = $this->api()->getAccount()->create(new CreateAccountRequest($account, $secret, $user['email'], $domain, $this->plan));
-			$new = $this->store->addSite((int) $user['id'], $account, $created->vPanelUsername, $domain, implode(', ', $created->nameservers));
+			$created = $this->api()->getAccount()->create(new CreateAccountRequest($account, $secret, $user['email'], $domain, $plan['package']));
+			$new = $this->store->addSite((int) $user['id'], $account, $created->vPanelUsername, $domain, implode(', ', $created->nameservers), $planKey);
+			$session->remove('pending_hosting_plan');
 			$this->addFlash('notice', $this->trans('cabinet.notice.site_created', ['%password%' => $secret]));
 
 			return $this->redirectToRoute('cabinet', ['_locale' => $request->getLocale(), 'view' => 'site', 'id' => $new]);

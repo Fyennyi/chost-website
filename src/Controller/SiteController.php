@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Cabinet\HostingPlanCatalog;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -14,6 +15,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class SiteController extends AbstractController
 {
 	public function __construct(
+		private readonly HostingPlanCatalog $plans,
 		#[Autowire('%env(SITE_CONTROL_PANEL_URL)%')]
 		private readonly string $controlPanelUrl,
 		#[Autowire('%env(HCAPTCHA_SITE_KEY)%')]
@@ -60,6 +62,8 @@ final class SiteController extends AbstractController
 			'control_panel_url' => rtrim($this->controlPanelUrl, '/'),
 			'hcaptcha_site_key' => $this->hcaptchaSiteKey,
 		];
+		$planKey = $request->query->getString('plan');
+		$context['hosting_plan'] = $this->plans->get($planKey) !== null ? $planKey : '';
 
 		if ($page === 'signup') {
 			$context['registration_id'] = bin2hex(random_bytes(16));

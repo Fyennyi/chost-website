@@ -79,7 +79,7 @@ dd { font-weight: 600; overflow-wrap: anywhere; }
 		<div class="head"><h1>{{ 'cabinet.sites'|trans }}</h1><span class="badge">{{ sites|length }} / {{ max }}</span></div>
 		{{ _self.messages(error, notices) }}
 		{% for s in sites %}
-		<a class="row" href="{{ path('cabinet', {'_locale': locale, 'view': 'site', 'id': s.id}) }}"><strong>{{ s.domain }}</strong><span>{{ s.vp_username }}</span><span aria-hidden="true">→</span></a>
+		<a class="row" href="{{ path('cabinet', {'_locale': locale, 'view': 'site', 'id': s.id}) }}"><strong>{{ s.domain }}</strong><span>{{ s.vp_username }}</span>{% if s.plan_key and hosting_plans[s.plan_key] is defined %}<span>{{ hosting_plans[s.plan_key].translation|trans }}</span>{% endif %}<span aria-hidden="true">→</span></a>
 		{% else %}
 		<div class="card"><h2>{{ 'cabinet.empty.title'|trans }}</h2><p>{{ 'cabinet.empty.description'|trans }}</p></div>
 		{% endfor %}
@@ -99,6 +99,11 @@ dd { font-weight: 600; overflow-wrap: anywhere; }
 				</select>
 			</div>
 			<p>{{ 'cabinet.site_address_help'|trans }}</p>
+			<label class="form-group" for="hosting-plan">{{ 'cabinet.hosting_plan'|trans }}</label>
+			<select class="form-control" id="hosting-plan" name="hosting_plan" required>
+				<option value="" disabled {{ selected_plan == '' ? 'selected' }}>{{ 'cabinet.choose_plan'|trans }}</option>
+				{% for plan_key, plan in hosting_plans %}<option value="{{ plan_key }}" {{ selected_plan == plan_key ? 'selected' }}>{{ plan.translation|trans }}</option>{% endfor %}
+			</select>
 			<button class="btn">{{ 'cabinet.create'|trans }}</button>
 		</form>
 		{% else %}
@@ -117,6 +122,7 @@ dd { font-weight: 600; overflow-wrap: anywhere; }
 		<dl class="card facts">
 			<div><dt>{{ 'cabinet.vistapanel_login'|trans }}</dt><dd>{{ site.vp_username }}</dd></div>
 			<div><dt>{{ 'cabinet.nameservers'|trans }}</dt><dd>{{ site.nameservers|default('cabinet.nameservers_pending'|trans) }}</dd></div>
+			{% if site.plan_key and hosting_plans[site.plan_key] is defined %}<div><dt>{{ 'cabinet.hosting_plan'|trans }}</dt><dd>{{ hosting_plans[site.plan_key].translation|trans }}</dd></div>{% endif %}
 		</dl>
 		<div class="card">
 			<h2>{{ 'cabinet.domains'|trans }}</h2>

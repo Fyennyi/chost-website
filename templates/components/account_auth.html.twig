@@ -6,6 +6,7 @@
 		{% if auth_error %}<p class="notice" role="alert">{{ auth_error|trans }}</p>{% endif %}
 		<form action="{{ path('cabinet_auth_submit', {'_locale': app.request.locale, 'page': page}) }}" class="contactForm" id="contactForm" method="post">
 			<input type="hidden" name="auth_token" value="{{ auth_token|e('html_attr') }}">
+			<input type="hidden" name="plan" value="{{ hosting_plan|default('')|e('html_attr') }}">
 			<input type="hidden" name="captcha_token" value="">
 			<div class="form-group">
 				<label for="auth-email">{{ 'auth.email'|trans }}</label>
@@ -45,7 +46,12 @@
 		<ul class="info">
 			<li>
 				<h3>{{ (isSignup ? 'auth.signup.has_account' : 'auth.login.no_account')|trans }}</h3>
-				<p><u><a href="{{ path('site_page', {'_locale': app.request.locale, 'page': isSignup ? 'login' : 'signup'}) }}">{{ (isSignup ? 'auth.login.link' : 'auth.signup.link')|trans }}</a></u>.</p>
+				{% if hosting_plan|default('') %}
+					{% set auth_link = path('site_page', {'_locale': app.request.locale, 'page': isSignup ? 'login' : 'signup', 'plan': hosting_plan}) %}
+				{% else %}
+					{% set auth_link = path('site_page', {'_locale': app.request.locale, 'page': isSignup ? 'login' : 'signup'}) %}
+				{% endif %}
+				<p><u><a href="{{ auth_link }}">{{ (isSignup ? 'auth.login.link' : 'auth.signup.link')|trans }}</a></u>.</p>
 			</li>
 			<li>
 				<h3>{{ 'auth.vistapanel.heading'|trans }}</h3>

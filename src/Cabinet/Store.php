@@ -24,6 +24,7 @@ final class Store
 			$this->pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 			$this->pdo->exec('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, password TEXT NOT NULL)');
 			$this->pdo->exec('CREATE TABLE IF NOT EXISTS sites (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, account TEXT NOT NULL, vp_username TEXT NOT NULL, domain TEXT NOT NULL, nameservers TEXT)');
+			$this->pdo->exec('CREATE TABLE IF NOT EXISTS site_plans (site_id INTEGER PRIMARY KEY, plan_key TEXT NOT NULL)');
 		}
 		$statement = $this->pdo->prepare($sql);
 		$statement->execute($params);
@@ -50,14 +51,27 @@ final class Store
 
 	public function sites(int $userId): array
 	{
-		return $this->query('SELECT * FROM sites WHERE user_id = ? ORDER BY id', [$userId])->fetchAll(\PDO::FETCH_ASSOC);
+		return $this->query('SELECT sites.*, site_plans.plan_key FROM sites LEFT JOIN site_plans ON site_plans.site_id = sites.id WHERE sites.user_id = ? ORDER BY sites.id', [$userId])->fetchAll(\PDO::FETCH_ASSOC);
 	}
 
-	public function addSite(int $userId, string $account, string $vpUsername, string $domain, string $nameservers): int
+	public function addSite(int $userId, string $account, string $vpUsername, string $domain, string $nameservers, string $planKey): int
 	{
-		$this->query('INSERT INTO sites (user_id, account, vp_username, domain, nameservers) VALUES (?, ?, ?, ?, ?)', [$userId, $account, $vpUsername, $domain, $nameservers]);
+		$this->query('SELECT 1');
+		$pdo = $this->pdo ?? throw new \LogicException('The cabinet database is not initialized.');
+		$pdo->beginTransaction();
+		try {
+			$this->query('INSERT INTO sites (user_id, account, vp_username, domain, nameservers) VALUES (?, ?, ?, ?, ?)', [$userId, $account, $vpUsername, $domain, $nameservers]);
+			$siteId = (int) $pdo->lastInsertId();
+			$this->query('INSERT INTO site_plans (site_id, plan_key) VALUES (?, ?)', [$siteId, $planKey]);
+			$pdo->commit();
+		} catch (\Throwable $e) {
+			if ($pdo->inTransaction()) {
+				$pdo->rollBack();
+			}
+			throw $e;
+		}
 
-		return (int) $this->pdo->lastInsertId();
+		return $siteId;
 	}
 
 	public function setPassword(int $id, string $password): void
