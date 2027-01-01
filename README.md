@@ -4,11 +4,11 @@ CHOST's multilingual public website, refactored to Symfony 7.4 and Twig. The sit
 
 ## Local development
 
-Requirements: PHP 8.2 or newer and Composer 2.
+Requirements: PHP 8.2 or newer, Composer 2, and the Symfony CLI.
 
 ```bash
 composer install
-APP_ENV=dev APP_SECRET=local-development-secret php -S 127.0.0.1:8000 -t public public/index.php
+APP_ENV=dev APP_SECRET=local-development-secret symfony server:start --no-tls --listen-ip=127.0.0.1 --port=8000
 ```
 
 Open `http://127.0.0.1:8000/`. The root redirects to `/uk/`; language pages are available under `/uk/`, `/en/`, and `/ru/`.
